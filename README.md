@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/banner.png" width="100%" alt="Electric Mini Excavator">
+
 <h1>Electric Mini Excavator</h1>
 
 <p><b>유압 대신 전기 모터와 리드스크류로 움직이는 3D 프린트 미니 굴착기</b><br>
@@ -22,9 +24,9 @@
 <img src="https://img.shields.io/badge/license-MIT-212529?style=flat-square" alt="license">
 </p>
 
-<img src="docs/images/demo.gif" width="720" alt="굴착 동작 한 사이클 (3D 모델 렌더링)">
+<img src="docs/images/demo.gif" width="720" alt="굴착 동작 한 사이클 (Try it 시뮬레이션 화면)">
 
-<p><sub>굴착 한 사이클. 3D 모델의 관절 자세를 바꿔 가며 그린 그림이고, 실제 속도는 이보다 훨씬 느립니다.</sub></p>
+<p><sub>굴착 한 사이클. Claude 3D Builds의 Try it 시뮬레이션 화면이고 실물 영상이 아닙니다. 실제 속도는 이보다 훨씬 느립니다.</sub></p>
 
 <table>
 <tr>
