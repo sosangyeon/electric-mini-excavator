@@ -1,0 +1,18 @@
+partdown 3
+part "배터리 고정 띠" {
+  material "PETG"
+  color "#3d444d"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+
+  // why: a screwed bar across the battery, so that it stays in its bay when the model is dropped or turned over
+  // why: 14 x 6 mm, so a 100 g battery pulling at 100 N in a fall bends it to about 26 MPa (hand sum)
+  sketch plan on xy { outline = rect(96 mm, 14 mm, corner: 3 mm) }
+  bar = extrude(plan, 6 mm)
+  screw_holes = hole(bar.end, at: [[-44.3 mm, 0], [44.3 mm, 0]], d: 3.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: bar.end)
+
+  // why: flat on the bed
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

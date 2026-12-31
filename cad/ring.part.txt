@@ -1,0 +1,18 @@
+partdown 3
+part "앞 고정 링" {
+  material "PETG"
+  color "#5b6470"
+  made by print
+  or made by print, material "PLA"
+
+  param ring_id = 14.9 mm in 14.6..15.2 mm "안지름"
+
+  // why: the slit lets the ring spring open, so it grips the two halves on any printer
+  sketch ring_plan on yz(88.2 mm) { outline = circle(d: 19 mm) - circle(d: ring_id) - rect(1 mm, 6 mm, center: [0, 8.5 mm]) }
+  ring = extrude(ring_plan, 5.8 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // why: flat on the bed, so the bore stands upright
+  frame print_bed = place(origin: [88.2 mm, 0, 0], z: [-1, 0, 0])
+}

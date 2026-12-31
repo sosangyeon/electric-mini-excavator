@@ -1,0 +1,16 @@
+partdown 3
+part "스크류 모터" {
+  material "304 stainless"
+  color "#b9bcc2"
+  mass 16 g
+  bought
+  designation "N20 6 V 100:1 gearmotor with M4 x 55 screw shaft"
+
+  // rough: the body is a plain 10 x 12 x 26 mm box; the real length is not confirmed
+  sketch body_plan on yz(9.2 mm) { outline = rect(10 mm, 12 mm, corner: 1 mm) }
+  body = extrude(body_plan, 26 mm)
+  sketch screw_plan on yz(35.2 mm) { outline = circle(d: 4 mm) }
+  screw = extrude(screw_plan, 55 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

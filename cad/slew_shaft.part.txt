@@ -1,0 +1,16 @@
+partdown 3
+part "Motor shaft" {
+  material "304 stainless"
+  color "#c9cdd2"
+  bought
+  designation ""
+  // rough: the 3 mm D shaft of the gearmotor, drawn 9 mm long with a 2.5 mm flat.
+  sketch plan on xy {
+    round = circle(d: 3 mm)
+    flat_side = rect(3 mm, 3 mm, center: [2.5 mm, 0])
+    outline = round - flat_side
+  }
+  shaft = extrude(plan, 9 mm, down: true)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pinion_seat = place(origin: [0, 0, -8.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

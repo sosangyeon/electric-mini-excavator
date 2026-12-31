@@ -1,0 +1,23 @@
+partdown 3
+part "Track roller" {
+  material "PETG"
+  color "#6b7078"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  sketch wheel_plan on yz { rim = circle(d: 18 mm) }
+  wheel = extrude(wheel_plan, 20 mm, both: true)
+
+  // The links' lugs run in this groove.
+  sketch groove_plan on yz(3.5 mm) { ring = circle(d: 22 mm) - circle(d: 7 mm) }
+  groove = cut(groove_plan, depth: 7 mm)
+
+  // Runs free on its M3 bolt.
+  sketch bore_plan on yz { bore = circle(d: 3.3 mm) }
+  bore = cut(bore_plan)
+
+  frame inner = place(origin: [-13 mm, 0, 0], z: [-1, 0, 0])
+
+  // why: flat on one rim face, so the bore stands upright
+  frame print_bed = place(origin: [-10 mm, 0, 0], z: [-1, 0, 0])
+}

@@ -1,0 +1,46 @@
+partdown 3
+part "Track link" {
+  material "PETG"
+  color "#4a4e55"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  param width = 40 mm in 30..50 mm "Track width"
+  param pin_d = 2 mm in 1.8..3.2 mm "Hinge pin hole"
+
+  // The pad the wheels roll on. Its pins sit at y = 0 and y = 13 mm.
+  sketch pad_plan on yz { pad = rect(6.4 mm, 6 mm, center: [6.5 mm, 0]) }
+  pad = extrude(pad_plan, width, both: true)
+
+  // Three knuckles reach back to this link's own pin.
+  sketch rear_outer_plan on yz(12 mm) { knuckle = slot(from: [0, 0], to: [4 mm, 0], width: 6 mm) }
+  rear_outer = extrude(rear_outer_plan, 8 mm)
+  rear_outer_left = mirror(rear_outer, across: yz)
+  sketch rear_mid_plan on yz(-4 mm) { knuckle = slot(from: [0, 0], to: [4 mm, 0], width: 6 mm) }
+  rear_mid = extrude(rear_mid_plan, 8 mm)
+
+  // Two knuckles reach forward and sit between the next link's three.
+  sketch front_plan on yz(4.3 mm) { knuckle = slot(from: [13 mm, 0], to: [9 mm, 0], width: 6 mm) }
+  front_knuckle = extrude(front_plan, 7.4 mm)
+  front_knuckle_left = mirror(front_knuckle, across: yz)
+
+  // The bar that bites the ground.
+  sketch grouser_plan on yz { bar = rect(3 mm, 1.7 mm, center: [6.5 mm, -3.65 mm]) }
+  grouser = extrude(grouser_plan, width, both: true)
+
+  // why: this lug runs in the wheels' groove to keep the track on, and the sprocket pushes on it.
+  sketch lug_plan on yz(-2.5 mm) { lug = polygon([[4 mm, 2.8 mm], [9 mm, 2.8 mm], [7.8 mm, 8 mm], [5.2 mm, 8 mm]], corner: 0.5 mm) }
+  drive_lug = extrude(lug_plan, 5 mm)
+
+  // rough: sized for a piece of 1.75 mm filament as the hinge pin.
+  sketch pin_plan on yz {
+    rear = circle(d: pin_d)
+    front = circle(d: pin_d, center: [13 mm, 0])
+  }
+  pin_holes = cut(pin_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+
+  // why: on this side it needs no supports
+  frame print_bed = place(origin: [0, -3 mm, 0], z: [0, -1, 0])
+}

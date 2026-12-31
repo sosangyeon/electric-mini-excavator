@@ -1,0 +1,41 @@
+partdown 3
+part "좌측 덮개 (연료 탱크)" {
+  material "PETG"
+  color "#e0a526"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+
+  // Drawn in the frame's axes. A lift-off box over the boards, with the seat on its front and a fuel-tank shape behind it.
+  sketch base_plan on xy(25.6 mm) { outline = rect(55 mm, 72 mm, center: [-61.5 mm, 0], corner: 5 mm) }
+  box = extrude(base_plan, 26.4 mm)
+  sketch tank_plan on xy(51 mm) { outline = rect(55 mm, 22 mm, center: [-61.5 mm, 25 mm], corner: 5 mm) }
+  tank = extrude(tank_plan, 29 mm)
+  tank_rim = fillet(edges(tank.end, tank.sides), 4 mm)
+  hollow = shell(open: box.start, wall: wall)
+
+  // why: these ribs stop the boards lifting out of their holders when the body is turned over or dropped
+  sketch rib_plan on xy(38.8 mm) { outline = rect(2 mm, 24 mm, center: [-71.6 mm, -4 mm]) + rect(2 mm, 20 mm, center: [-46.6 mm, -18.5 mm]) + rect(2 mm, 8.5 mm, center: [-46.6 mm, 31.2 mm]) }
+  ribs = extrude(rib_plan, 12.2 mm)
+  sketch buck_rib_plan on xy(42.8 mm) { outline = rect(8 mm, 2 mm, center: [-46 mm, 8 mm]) }
+  buck_rib = extrude(buck_rib_plan, 8.2 mm)
+
+  // Holes for the seat's two pegs
+  seat_holes = hole(box.end, at: [[-71.5 mm, -22 mm], [-51.5 mm, -22 mm]], d: 4.2 mm)
+  // why: slots let the drivers' and step-down board's heat out
+  sketch vent_plan on yz(-87 mm) { outline = repeat(slot(from: [-24 mm, 35 mm], to: [-24 mm, 46 mm], width: 3 mm), at: row(from: [0, 0], to: [32 mm, 0], count: 5)) }
+  vents = cut(vent_plan, depth: 2.5 mm)
+  // Ways through for the wires: to the centre, and back to the battery
+  sketch side_notch_plan on yz(-34 mm) { outline = rect(12 mm, 6 mm, center: [6 mm, 28.6 mm]) }
+  side_notch = cut(side_notch_plan, depth: 2.5 mm)
+  sketch rear_notch_plan on xz(-34 mm) { outline = rect(12 mm, 6 mm, center: [-60 mm, 28.6 mm]) }
+  rear_notch = cut(rear_notch_plan, depth: 2.5 mm)
+  // One screw through the front wall into the frame's block
+  // why: at x -52, between the two joysticks, so a screwdriver reaches it from the front
+  frame screw_seat = place(origin: [-52 mm, -36 mm, 31 mm], z: [0, -1, 0], x: [1, 0, 0])
+  screw_hole = hole(screw_seat, at: [0, 0], d: 3.4 mm, depth: 2 mm)
+
+  frame print_bed = place(tank.end, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

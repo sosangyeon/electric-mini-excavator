@@ -1,0 +1,17 @@
+partdown 3
+part "Motor clamp plate" {
+  material "PLA"
+  color "#6f7782"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+  param thick = 3 mm in 2..5 mm "Thickness"
+  // Two screws pull this plate against the motor, which holds it in its pocket.
+  sketch plan on xy { plate = rect(24 mm, 11.8 mm) }
+  plate = extrude(plan, thick)
+  screw_holes = hole(plate.end, at: [[-9 mm, 0], [9 mm, 0]], d: 3.4 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(screw_holes, at: plate.end)
+
+  // why: flat on the bed
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

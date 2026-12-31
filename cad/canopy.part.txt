@@ -1,0 +1,25 @@
+partdown 3
+part "캐노피" {
+  material "PETG"
+  color "#e0a526"
+  // why: solid posts, because they are slender and take the load when the model is lifted by its roof
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PLA"
+
+  param post_d = 9 mm in 8..10 mm "기둥 지름"
+  param roof_z = 229 mm in 180..240 mm "지붕 아랫면 높이 (하부 덱 윗면 기준)"
+
+  // Drawn in the frame's axes. Four posts stand in the floor's sockets and carry the roof.
+  sketch post_plan on xy(25.6 mm) { outline = repeat(circle(d: post_d), at: [[-84 mm, -80 mm], [-40 mm, -80 mm], [-84 mm, 43 mm], [-40 mm, 43 mm]]) }
+  posts = extrude(post_plan, roof_z - 25.6 mm + 1 mm)
+  sketch roof_plan on xy(roof_z) { outline = rect(60 mm, 141 mm, center: [-62 mm, -18.5 mm], corner: 8 mm) }
+  roof = extrude(roof_plan, 4 mm)
+  roof_rim = fillet(edges(roof.end, roof.sides), 2 mm)
+  // Screws come up through the floor into each post
+  // why: this frame looks down, so its y runs toward -Y of the part
+  frame feet = place(origin: [0, 0, 25.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  post_threads = hole(feet, at: [[-84 mm, 80 mm], [-40 mm, 80 mm], [-84 mm, -43 mm], [-40 mm, -43 mm]], thread: "M3", depth: 10 mm)
+
+  frame print_bed = place(roof.end, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

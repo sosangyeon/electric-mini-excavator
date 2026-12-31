@@ -1,0 +1,167 @@
+partdown 3
+part "상부 프레임" {
+  material "PETG"
+  color "#3d444d"
+  // why: 4 walls and 30% infill, because the boom's loads pass from the ears through the floor to the six slewing bolts
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PLA"
+  or made by print(walls: 4, infill: 30), material "ABS"
+
+  param pivot_d = 5 mm in 4.9..5.2 mm "스윙 핀 구멍 (I4, 박음)"
+  param anchor_pin_d = 3 mm in 2.9..3.2 mm "스윙 액추에이터 고정 핀 구멍 (박음)"
+  param wire_d = 8 mm in 6..10 mm "작업장치 전선 홈 폭 (I7)"
+  param bolt_d = 3.4 mm in 3.2..3.6 mm "M3 볼트 구멍"
+  param socket_d = 9.3 mm in 9.1..9.6 mm "캐노피 기둥 소켓"
+
+  // Drawn with the slewing axis on z, z 0 at the track frame's deck top, and the front toward -Y.
+  // The floor lies on the upper ring's top face, 21.6 mm above the deck.
+  let f0 = 21.6 mm
+  let f1 = 25.6 mm
+
+  // Floor, with the back trimmed round so the tail swings inside the undercarriage's width
+  sketch floor_plan on xy(f0) {
+    slab = rect(180 mm, 200 mm, center: [0, 12 mm], corner: 8 mm)
+    tail = circle(r: 132 mm)
+    outline = slab & tail
+  }
+  floor = extrude(floor_plan, f1 - f0)
+
+  // Thicker nose with the lower ear for the swing pin (I4), as on the M5 test bracket
+  sketch nose_plan on xy(f0) {
+    pad = rect(62 mm, 30 mm, center: [1 mm, -73 mm], corner: 3 mm)
+    tongue = rect(14 mm, 14 mm, center: [0, -93 mm])
+    ear = circle(r: 7 mm, center: [0, -100 mm])
+    outline = pad + tongue + ear
+  }
+  nose = extrude(nose_plan, 6 mm)
+
+  // Front wall on the left only
+  // why: the right side stays open, because the swing actuator's rod and 19 mm ring pass there
+  // why: 32 mm wide, so a sideways knock on the boom bends it less across its layers (hand sum, about 17 MPa at 325 N); it stops short of the canopy post
+  sketch wall_plan on xy(27.6 mm) { outline = rect(32 mm, 5 mm, center: [-16 mm, -85.5 mm]) }
+  wall = extrude(wall_plan, 46 mm)
+  sketch gusset_plan on yz(-24 mm) { outline = polygon([[-83 mm, 25.6 mm], [-83 mm, 73.6 mm], [-40 mm, 25.6 mm]]) }
+  gusset = extrude(gusset_plan, 10 mm)
+
+  // Upper ear, 40 mm above the lower one (I4)
+  sketch ear_plan on xy(67.6 mm) {
+    tongue = rect(14 mm, 17 mm, center: [0, -91.5 mm])
+    ear = circle(r: 7 mm, center: [0, -100 mm])
+    outline = tongue + ear
+  }
+  upper_ear = extrude(ear_plan, 6 mm)
+
+  // Anchor for the swing actuator's motor end: 115 mm behind the swing pin, 20 mm to the right, 18 mm below the boom foot pin
+  sketch anchor_plan on xy(f1) { outline = rect(16 mm, 20 mm, center: [20 mm, 31.5 mm]) }
+  anchor_block = extrude(anchor_plan, 31.2 mm)
+  // why: the plates reach the eye from behind only, because the motor box starts 7 mm in front of the pin
+  sketch anchor_low_plan on xy(f1) { outline = slot(from: [20 mm, 15 mm], to: [20 mm, 24 mm], width: 10.4 mm) }
+  anchor_low = extrude(anchor_low_plan, 18.8 mm)
+  sketch anchor_high_plan on xy(50.8 mm) { outline = slot(from: [20 mm, 15 mm], to: [20 mm, 24 mm], width: 10.4 mm) }
+  anchor_high = extrude(anchor_high_plan, 6 mm)
+
+  // Battery bay across the back: a low fence, and two posts for the strap
+  sketch fence_plan on xy(f1) {
+    outer = rect(81.6 mm, 45.6 mm, center: [0, 80.5 mm])
+    inner = rect(77.6 mm, 41.6 mm, center: [0, 80.5 mm])
+    wire_gap = rect(20 mm, 6 mm, center: [-20 mm, 58.7 mm])
+    outline = outer - inner - wire_gap
+  }
+  battery_fence = extrude(fence_plan, 5 mm)
+  sketch strap_post_plan on xy(f1) { outline = rect(7 mm, 12 mm, center: [44.3 mm, 80.5 mm]) + rect(7 mm, 12 mm, center: [-44.3 mm, 80.5 mm]) }
+  strap_posts = extrude(strap_post_plan, 20.2 mm)
+  strap_threads = hole(strap_posts.end, at: [[-44.3 mm, 80.5 mm], [44.3 mm, 80.5 mm]], thread: "M3", depth: 10 mm)
+
+  // Holders for the boards under the left cover
+  // rough: board sizes are guesses (ESP32 55 x 28, drivers 18 x 13 x 3, lying along x, step-down 22 x 17 x 4)
+  sketch esp_fence_plan on xy(f1) {
+    outer = rect(30.8 mm, 57.8 mm, center: [-71.6 mm, -3.5 mm])
+    inner = rect(28.4 mm, 55.4 mm, center: [-71.6 mm, -3.5 mm])
+    outline = outer - inner
+  }
+  esp_fence = extrude(esp_fence_plan, 3 mm)
+  // why: the drivers lie along x, 5 mm apart, held only at their ends, so tweezers fit beside each board
+  sketch comb_plan on xy(f1) {
+    rails = rect(3 mm, 21.6 mm, center: [-55.3 mm, -18.6 mm]) + rect(3 mm, 21.6 mm, center: [-37.9 mm, -18.6 mm]) + rect(3 mm, 5.4 mm, center: [-55.3 mm, 27.7 mm]) + rect(3 mm, 5.4 mm, center: [-37.9 mm, 27.7 mm])
+    slots = repeat(rect(18.4 mm, 3.4 mm, center: [-46.6 mm, -26.5 mm]), at: row(from: [0, 0], to: [0, 16 mm], count: 3)) + rect(18.4 mm, 3.4 mm, center: [-46.6 mm, 27.7 mm])
+    outline = rails - slots
+  }
+  driver_comb = extrude(comb_plan, 6 mm)
+  sketch buck_plan on xy(f1) { outline = rect(7.6 mm, 25.6 mm, center: [-46 mm, 8.2 mm]) - rect(4.4 mm, 22.4 mm, center: [-46 mm, 8.2 mm]) }
+  buck_holder = extrude(buck_plan, 6 mm)
+
+  // Blocks that the covers' side screws go into, and low keys that locate the covers
+  sketch block_plan on xy(f1) {
+    outline = rect(8 mm, 4.8 mm, center: [-52 mm, -31.8 mm]) + rect(5.8 mm, 8 mm, center: [83.3 mm, -6 mm]) + rect(5.8 mm, 8 mm, center: [83.3 mm, 64 mm]) + rect(5.8 mm, 8 mm, center: [-83.3 mm, 64 mm])
+  }
+  cover_blocks = extrude(block_plan, 11 mm)
+  sketch key_plan on xy(f1) {
+    outline = rect(4 mm, 4 mm, center: [-75 mm, 32.2 mm]) + rect(4 mm, 4 mm, center: [60 mm, 42.2 mm]) + rect(4 mm, 4 mm, center: [15 mm, 42.2 mm]) + rect(4 mm, 4 mm, center: [-0.2 mm, -20 mm]) + rect(4 mm, 4 mm, center: [60 mm, -72.2 mm]) + rect(4 mm, 4 mm, center: [60 mm, 53.8 mm]) + rect(4 mm, 4 mm, center: [-60 mm, 53.8 mm])
+  }
+  cover_keys = extrude(key_plan, 4 mm)
+  frame lid_block_face = place(origin: [-52 mm, -34.2 mm, 31 mm], z: [0, -1, 0], x: [1, 0, 0])
+  lid_thread = hole(lid_block_face, at: [0, 0], thread: "M3", depth: 5.6 mm)
+  frame console_block_face = place(origin: [86.2 mm, -6 mm, 31 mm], z: [1, 0, 0], x: [0, 1, 0])
+  console_thread = hole(console_block_face, at: [0, 0], thread: "M3", depth: 5.8 mm)
+  frame engine_block_face_r = place(origin: [86.2 mm, 64 mm, 31 mm], z: [1, 0, 0], x: [0, 1, 0])
+  engine_thread_r = hole(engine_block_face_r, at: [0, 0], thread: "M3", depth: 5.8 mm)
+  frame engine_block_face_l = place(origin: [-86.2 mm, 64 mm, 31 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  engine_thread_l = hole(engine_block_face_l, at: [0, 0], thread: "M3", depth: 5.8 mm)
+
+  // Sockets for the canopy's four posts
+  sketch socket_plan on xy(f1) { outline = repeat(circle(d: 13.5 mm), at: [[-84 mm, -80 mm], [-40 mm, -80 mm], [-84 mm, 43 mm], [-40 mm, 43 mm]]) }
+  sockets = extrude(socket_plan, 12 mm)
+  sketch socket_bore_plan on xy(37.6 mm) { outline = repeat(circle(d: socket_d), at: [[-84 mm, -80 mm], [-40 mm, -80 mm], [-84 mm, 43 mm], [-40 mm, 43 mm]]) }
+  socket_bores = cut(socket_bore_plan, depth: 12 mm)
+  // Screws come up through the floor into the posts
+  canopy_holes = hole(floor.start, at: [[-84 mm, -80 mm, 21.6 mm], [-40 mm, -80 mm, 21.6 mm], [-84 mm, 43 mm, 21.6 mm], [-40 mm, 43 mm, 21.6 mm]], d: bolt_d)
+
+  // I2: six M3 screws on a 60 mm circle into the upper ring
+  // why: the circle starts at 15 deg, so that no screw lies under the actuator's anchor; the ring's motor then stands at 15 deg too
+  i2_holes = hole(floor.end, at: ring(center: [0, 0], d: 60 mm, count: 6, start: 15 deg), d: bolt_d)
+  // Openings: the slip ring's wires at the centre, the slewing motor (I2), and the two joystick pegs
+  sketch opening_plan on xy {
+    wires = circle(d: 14 mm)
+    motor = rect(14 mm, 15 mm, center: [53.13 mm, 14.24 mm], turn: 15 deg)
+    pegs = circle(d: 4.1 mm, center: [-80 mm, -55 mm]) + circle(d: 4.1 mm, center: [-38 mm, -55 mm])
+    outline = wires + motor + pegs
+  }
+  openings = cut(opening_plan)
+
+  // The pins are tapped into these holes
+  sketch pivot_plan on xy { outline = circle(d: pivot_d, center: [0, -100 mm]) }
+  pivot_holes = cut(pivot_plan)
+  sketch anchor_pin_plan on xy(57 mm) { outline = circle(d: anchor_pin_d, center: [20 mm, 15 mm]) }
+  anchor_pin_hole = cut(anchor_pin_plan, depth: 31 mm)
+
+  // I7: way through the front wall for the six wires of the boom, arm and bucket motors
+  // why: a slot at the wall's outer end, because the swing post's back corner stays within 16.5 mm of the swing pin and came 1.7 mm from the old hole at x -8
+  sketch wire_plan on xz(88 mm) { outline = circle(d: wire_d, center: [-28 mm, 47.6 mm]) + rect(6 mm, wire_d, center: [-31 mm, 47.6 mm]) }
+  wire_hole = cut(wire_plan, depth: 5 mm)
+  // Tie bar behind the slot: a cable tie round it holds the six wires, so a pull on them stops here
+  sketch tie_foot_plan on xy(f1) { outline = rect(2 mm, 4 mm, center: [-31 mm, -70 mm]) }
+  tie_foot = extrude(tie_foot_plan, 8.4 mm)
+  sketch tie_bar_plan on xy(31.5 mm) { outline = rect(9 mm, 4 mm, center: [-27.5 mm, -70 mm]) }
+  tie_bar = extrude(tie_bar_plan, 2.5 mm)
+
+  frame print_bed = place(floor.start, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame center = place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_seat = place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [0.9659258, 0.2588190, 0])
+  frame i2_seats = axis(i2_holes, at: floor.end)
+  frame canopy_seats = axis(canopy_holes, at: floor.start)
+  frame strap_seat = place(origin: [0, 80.5 mm, 45.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_left = place(origin: [-80 mm, -55 mm, 25.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stick_right = place(origin: [-38 mm, -55 mm, 25.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame battery_seat = place(origin: [0, 80.5 mm, 25.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame esp_seat = place(origin: [-71.6 mm, -3.5 mm, 25.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame driver_seat_0 = place(origin: [-46.6 mm, -26.5 mm, 25.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame driver_seat_1 = place(origin: [-46.6 mm, -18.5 mm, 25.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame driver_seat_2 = place(origin: [-46.6 mm, -10.5 mm, 25.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame driver_seat_3 = place(origin: [-46.6 mm, 27.7 mm, 25.6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame buck_seat = place(origin: [-46 mm, 8.2 mm, 25.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, -100 mm, 65.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_seat = place(origin: [0, -100 mm, 47.6 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame anchor = place(origin: [20 mm, 15 mm, 47.6 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame anchor_seat = place(origin: [20 mm, 15 mm, 47.6 mm], z: [1, 0, 0], x: [0, 0, 1])
+}

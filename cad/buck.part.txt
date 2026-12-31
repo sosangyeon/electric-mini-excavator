@@ -1,0 +1,12 @@
+partdown 3
+part "5 V 강압 모듈" {
+  material "FR4"
+  color "#2a4d8f"
+  mass 3 g
+  bought
+  designation "5 V step-down (buck) module"
+  // rough: a plain 22 x 17 x 4 mm block standing on its long edge; the real module's size is not confirmed
+  sketch plan on xy { outline = rect(4 mm, 22 mm) }
+  body = extrude(plan, 17 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

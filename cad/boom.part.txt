@@ -1,0 +1,84 @@
+partdown 3
+part "붐" {
+  material "PETG"
+  color "#e0a526"
+  made by print
+  or made by print, material "PLA"
+  or made by print, material "ABS"
+
+  param width = 26 mm in 24..30 mm "붐 폭"
+  param foot_w = 19.6 mm in 19..19.8 mm "발 폭 (I5 지지 폭 20 mm 안)"
+  param fork_gap = 13.6 mm in 13.4..14.5 mm "암이 들어가는 틈"
+  param foot_pin_d = 4.3 mm in 4.1..4.6 mm "발 핀 구멍 (헐거움)"
+  param arm_pin_d = 4 mm in 3.9..4.2 mm "암 핀 구멍 (박음)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+
+  // Drawn with the foot pin at the origin and the arm pin 230 mm in front of it, toward -Y
+  // Bent beam: 249 mm long over all, so it fits a 250 mm print
+  sketch body_plan on yz {
+    beam = polygon([[-3.6787 mm, -8.7588 mm], [-100.6808 mm, 26.0166 mm], [-227.0794 mm, -9.0399 mm], [-232.9206 mm, 9.0399 mm], [-99.3192 mm, 57.9834 mm], [3.6787 mm, 8.7588 mm]], corner: [0, 14 mm, 0, 0, 30 mm, 0])
+    foot = circle(r: 9.5 mm, center: [0, 0])
+    tip = circle(r: 9.5 mm, center: [-230 mm, 0])
+    outline = beam + foot + tip
+  }
+  body = extrude(body_plan, width, both: true)
+
+  // Lug under the knee for the boom actuator's rod
+  sketch rod_lug_plan on yz {
+    gusset = polygon([[-101 mm, 32 mm], [-136 mm, 28 mm], [-114 mm, 6.1 mm], [-106.4 mm, 10.5 mm]])
+    // why: under 5 mm in radius, because the rod's 10 mm shoulder stands 5 mm from the pin
+    eye = circle(r: 4.4 mm, center: [-110 mm, 8 mm])
+    outline = gusset + eye
+  }
+  rod_lug = extrude(rod_lug_plan, 15 mm, both: true)
+
+  // why: this lug reaches the arm actuator's eye from below and behind, because its motor box starts 7 mm in front of the pin
+  sketch motor_lug_plan on yz {
+    column = polygon([[-106.6331 mm, 49.5198 mm], [-123.7613 mm, 43.9861 mm], [-130.5687 mm, 60.1774 mm], [-123.6735 mm, 67.1341 mm]])
+    eye = circle(r: 5.2 mm, center: [-128.3142 mm, 64.5839 mm])
+    outline = column + eye
+  }
+  motor_lug = extrude(motor_lug_plan, 15 mm, both: true)
+
+  // Slots for the actuators' 6 mm tongues
+  sketch tongue_plan on yz {
+    rod_end = circle(r: 5.8 mm, center: [-110 mm, 8 mm])
+    // why: the rod's neck is 10 mm wide, and swings 9 degrees in this slot
+    rod_way = polygon([[-110 mm, 8 mm], [-107.85 mm, 15.4978 mm], [-106.3456 mm, 14.891 mm], [-104.9993 mm, 13.9861 mm], [-103.8693 mm, 12.8222 mm], [-103.0044 mm, 11.4499 mm], [-102.4421 mm, 9.9282 mm], [-102.2067 mm, 8.3232 mm], [-102.3084 mm, 6.7042 mm], [-102.7427 mm, 5.1413 mm], [-103.491 mm, 3.702 mm], [-104.5208 mm, 2.4486 mm], [-105.7876 mm, 1.4353 mm], [-107.2365 mm, 0.7059 mm], [-108.805 mm, 0.2921 mm], [-110.4252 mm, 0.2116 mm], [-112.027 mm, 0.468 mm], [-113.5411 mm, 1.0501 mm]])
+    motor_end = circle(r: 5.8 mm, center: [-128.3142 mm, 64.5839 mm])
+    motor_neck = polygon([[-129.6764 mm, 71.0178 mm], [-140.9017 mm, 66.7761 mm], [-136.3065 mm, 54.6153 mm], [-125.0812 mm, 58.857 mm]])
+  }
+  tongue_slots = cut(tongue_plan, depth: 6.4 mm, both: true)
+
+  // why: the fork is cut 38 mm back so that the arm's tail can swing inside it
+  sketch fork_plan on yz { outline = circle(r: 38 mm, center: [-230 mm, 0]) }
+  fork = cut(fork_plan, depth: fork_gap, both: true)
+
+  // The foot is narrower, to go between the stand's cheeks (I5)
+  sketch relief_plan on yz(width / 2) { outline = circle(r: 17 mm, center: [0, 0]) }
+  relief_right = cut(relief_plan, depth: (width - foot_w) / 2)
+  sketch relief_plan_left on yz(-foot_w / 2) { outline = circle(r: 17 mm, center: [0, 0]) }
+  relief_left = cut(relief_plan_left, depth: (width - foot_w) / 2)
+
+  // Groove along the right side for the motors' wires
+  sketch groove_plan on yz(width / 2) { outline = stroke([[-18.4396 mm, 7.7446 mm], [-100 mm, 42 mm], [-183.7382 mm, 14.9461 mm]], width: 5 mm) }
+  wire_groove = cut(groove_plan, depth: 2.5 mm)
+
+  sketch hole_plan on yz {
+    foot_hole = circle(d: foot_pin_d, center: [0, 0])
+    arm_hole = circle(d: arm_pin_d, center: [-230 mm, 0])
+    rod_hole = circle(d: lug_pin_d, center: [-110 mm, 8 mm])
+    motor_hole = circle(d: lug_pin_d, center: [-128.3142 mm, 64.5839 mm])
+  }
+  pin_holes = cut(hole_plan)
+
+  // why: lying on its side, the pin holes stand upright and the layers run along the beam
+  frame print_bed = place(body.start, at: [0, 0])
+  frame foot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -0.9437, 0.3308])
+  frame rod_pin = place(origin: [0, -110 mm, 8 mm], z: [1, 0, 0], x: [0, -0.8992, 0.4375])
+  frame motor_pin = place(origin: [0, -128.3142 mm, 64.5839 mm], z: [1, 0, 0], x: [0, -0.9293, -0.3694])
+  frame tip = place(origin: [0, -230 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame rod_seat = place(origin: [0, -110 mm, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [0, -128.3142 mm, 64.5839 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip_seat = place(origin: [0, -230 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

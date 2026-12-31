@@ -1,0 +1,17 @@
+{
+ "meta": {
+  "filename": "excavator.kicad_pro",
+  "version": 3
+ },
+ "schematic": {
+  "legacy_lib_dir": "",
+  "legacy_lib_list": []
+ },
+ "sheets": [
+  [
+   "7d0c1b52-2a55-4c0e-9d5e-0a51f2b7c001",
+   "Root"
+  ]
+ ],
+ "text_variables": {}
+}

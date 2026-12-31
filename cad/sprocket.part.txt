@@ -1,0 +1,36 @@
+partdown 3
+part "Drive sprocket" {
+  material "PETG"
+  color "#6b7078"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  // The middle slab has a pocket for each link's lug.
+  // why: the pockets flare at the rim so a lug can swing in as its link meets the wheel.
+  sketch slab_plan on yz(-3.5 mm) {
+    body = circle(d: 39 mm)
+    pocket = polygon([[-2.2 mm, 15.5 mm], [2.2 mm, 15.5 mm], [3.7 mm, 18.5 mm], [4.3 mm, 20.5 mm], [-4.3 mm, 20.5 mm], [-3.7 mm, 18.5 mm]])
+    outline = body - spin(pocket, count: 12)
+  }
+  slab = extrude(slab_plan, 7 mm)
+
+  // Two rims carry the track either side of the lugs.
+  sketch outer_rim_plan on yz(3.5 mm) { rim = circle(d: 42 mm) }
+  outer_rim = extrude(outer_rim_plan, 6.5 mm)
+  sketch inner_rim_plan on yz(-10 mm) { rim = circle(d: 42 mm) }
+  inner_rim = extrude(inner_rim_plan, 6.5 mm)
+
+  // A boss gives the motor shaft more length to grip.
+  sketch boss_plan on yz(-12.4 mm) { boss = circle(d: 9 mm) }
+  hub_boss = extrude(boss_plan, 2.5 mm)
+
+  // why: D bore for the gearmotor's 3 mm D shaft, 0.1 mm loose.
+  sketch bore_plan on yz { d_bore = circle(d: 3.2 mm) & rect(4 mm, 2.7 mm, center: [0, -0.25 mm]) }
+  shaft_bore = cut(bore_plan)
+
+  frame hub = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame shaft_seat = place(origin: [-15 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+
+  // why: on its outer rim face it needs no supports
+  frame print_bed = place(origin: [10 mm, 0, 0], z: [1, 0, 0])
+}

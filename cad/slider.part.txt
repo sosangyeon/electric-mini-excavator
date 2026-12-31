@@ -1,0 +1,26 @@
+partdown 3
+part "Idler slider" {
+  material "PETG"
+  color "#8a8f98"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  // Slides in the beam's channel and carries the idler's axle.
+  sketch block_plan on xy(-7 mm) { block = rect(10 mm, 22 mm, center: [0, 4 mm]) }
+  block = extrude(block_plan, 14 mm)
+
+  frame axle_face = place(origin: [5 mm, 0, 0], z: [1, 0, 0])
+  axle_tap = hole(axle_face, at: [0, 0], thread: "M3", depth: 9.5 mm)
+
+  // why: the hex pocket stops the tension bolt turning while its nut is turned.
+  sketch pocket_plan on xz(-12.8 mm) { hex = ngon(6, across: 5.7 mm) }
+  head_pocket = cut(pocket_plan, depth: 2.3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame axle = place(origin: [21 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_bolt = place(origin: [31.3 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame tension_bolt = place(origin: [0, 14.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+
+  // why: on this side it needs no supports
+  frame print_bed = place(origin: [-5 mm, 0, 0], z: [-1, 0, 0])
+}

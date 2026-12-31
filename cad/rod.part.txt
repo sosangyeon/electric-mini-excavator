@@ -1,0 +1,47 @@
+partdown 3
+part "로드" {
+  material "PETG"
+  color "#c8ccd0"
+  made by print
+  or made by print, material "PLA"
+
+  param rod_d = 10 mm in 9..10 mm "로드 지름"
+  param pin_d = 3.2 mm in 3..3.5 mm "핀 구멍 지름"
+
+  // Drawn closed: rear face 1 mm in front of the housing's wall
+  sketch body_plan on yz(42.4 mm) { outline = circle(d: rod_d) }
+  body = extrude(body_plan, 52.6 mm)
+
+  // Front eye: 6 mm tongue for the 3 mm pin
+  sketch eye_plan on xz {
+    eye = circle(r: 5 mm, center: [100 mm, 0])
+    neck = rect(5.4 mm, 10 mm, center: [97.3 mm, 0])
+    outline = eye + neck
+  }
+  tongue = extrude(eye_plan, 6 mm, both: true)
+
+  // why: the ribs run in the housing's grooves so the nut cannot spin with the screw
+  sketch rib_plan on xz {
+    upper = rect(9.8 mm, 1.5 mm, center: [47.3 mm, 5.25 mm])
+    lower = rect(9.8 mm, 1.5 mm, center: [47.3 mm, -5.25 mm])
+  }
+  ribs = extrude(rib_plan, 2 mm, both: true)
+
+  // Room for the M4 screw when the rod is closed
+  screw_bore = hole(body.start, at: [0, 0], d: 4.6 mm, depth: 49.6 mm)
+
+  // The M4 nut drops in from the side and is held both ways
+  sketch nut_plan on yz(47.8 mm) { outline = rect(9.7 mm, 7.2 mm, center: [0.65 mm, 0]) }
+  nut_slot = cut(nut_plan, depth: 3.4 mm)
+
+  sketch pin_plan on xz { outline = circle(d: pin_d, center: [100 mm, 0]) }
+  pin_hole = cut(pin_plan)
+
+  // why: a flat to lie on the bed, so the layers run along the rod and the eye is not pulled apart across them
+  sketch flat_plan on yz(95 mm) { outline = rect(2 mm, 14 mm, center: [-5.7 mm, 0]) }
+  bed_flat = cut(flat_plan, depth: 52.6 mm)
+  frame print_bed = place(bed_flat.wall(right), at: [0, 0])
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame slide = place(origin: [41.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

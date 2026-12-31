@@ -1,0 +1,12 @@
+partdown 3
+part "배터리 홀더 (18650 2셀)" {
+  material "ABS"
+  color "#20242a"
+  mass 100 g
+  bought
+  designation "2 x 18650 cell holder with two protected cells"
+  // rough: a plain 77 x 41 x 20 mm block; the real holder's size is not confirmed
+  sketch plan on xy { outline = rect(77 mm, 41 mm) }
+  body = extrude(plan, 20 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

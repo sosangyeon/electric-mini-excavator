@@ -1,0 +1,50 @@
+partdown 3
+part "Lower ring with gear" {
+  material "PLA"
+  color "#8d949e"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+
+  param teeth: count = 96 in 60..120 "Ring gear teeth"
+  param gear_module = 1 mm in 0.8..1.5 mm "Gear module"
+  param gear_face = 7 mm in 5..10 mm "Gear face width"
+  param backlash = 0.1 mm in 0..0.3 mm "Tooth thinning for backlash"
+  param bore_d = 25 mm in 20..30 mm "Centre hole"
+  param hub_r = 36 mm in 30..38 mm "Hub radius"
+  param hub_top = 16 mm in 14..20 mm "Hub height above the deck"
+  param race_z = 11.5 mm in 10..14 mm "Height of the ball circle"
+  param ball_d = 4 mm in 3..5 mm "Ball diameter"
+  param ball_gap = 0.1 mm in 0..0.3 mm "Clearance around each ball"
+
+  // why: the two rings stand 1 mm apart, so the ball circle is half that outside the hub.
+  let race_r = hub_r + 0.5 mm
+  let reach = (ball_d / 2 + ball_gap) * sqrt(2)
+  let half_v = hub_r - (race_r - reach)
+
+  // The ring gear is the rim of the flange that bolts to the track frame's deck.
+  // why: its teeth are shifted in by half a module so the 12-tooth pinion can be shifted out and keep full-strength roots.
+  sketch flange_plan on xy {
+    rim = gear(teeth, module: gear_module, shift: -0.5, backlash: backlash)
+    bore = circle(d: bore_d)
+    outline = rim - bore
+  }
+  flange = extrude(flange_plan, gear_face)
+
+  // The hub carries the inner half of the four-point ball race: one V groove takes weight, tipping and lifting.
+  sketch hub_section on xz {
+    section = polygon([[bore_d / 2, gear_face - 1 mm], [hub_r, gear_face - 1 mm], [hub_r, race_z - half_v], [race_r - reach, race_z], [hub_r, race_z + half_v], [hub_r, hub_top], [bore_d / 2, hub_top]])
+  }
+  hub = revolve(hub_section, axis: y)
+
+  // I1: six M3 threads on an 80 mm circle, for screws that come up through the deck.
+  // why: they start at 30 deg to match the holes in the track frame's deck.
+  deck_threads = hole(flange.start, at: ring(center: [0, 0], d: 80 mm, count: 6, start: 30 deg), thread: "M3")
+
+  frame axis_top = place(origin: [0, 0, hub_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame ball_seats = spin(place(origin: [race_r, 0, race_z], z: [0, 0, 1], x: [1, 0, 0]), count: 56, about: z)
+
+  check overhang <= 46 deg
+
+  // why: the flange's underside is flat and needs no supports
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+}

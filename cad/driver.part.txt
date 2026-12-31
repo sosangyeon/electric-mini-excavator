@@ -1,0 +1,12 @@
+partdown 3
+part "모터 드라이버 보드" {
+  material "FR4"
+  color "#6b2f8a"
+  mass 1.5 g
+  bought
+  designation "DRV8833 dual motor driver carrier"
+  // rough: a plain 18 x 13 x 3 mm block standing on its long edge; the real board's size is not confirmed
+  sketch plan on xy { outline = rect(3 mm, 18 mm) }
+  body = extrude(plan, 13 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

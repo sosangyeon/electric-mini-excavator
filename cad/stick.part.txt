@@ -1,0 +1,22 @@
+partdown 3
+part "조이스틱" {
+  material "PETG"
+  color "#2b2f36"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PLA"
+
+  // A dummy lever: the peg presses into the floor.
+  sketch peg_plan on xy { outline = circle(d: 4 mm) }
+  peg = extrude(peg_plan, 4 mm, down: true)
+  sketch column_plan on xy { outline = circle(d: 7 mm) }
+  column = extrude(column_plan, 30 mm)
+  sketch knob_plan on xy(30 mm) { outline = circle(d: 10 mm) }
+  knob = extrude(knob_plan, 8 mm)
+  // why: a rounded knob, because it stands up where a hand comes down
+  knob_rim = fillet(edges(knob.end, knob.sides), 3 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // why: standing on the knob needs no supports
+  frame print_bed = place(origin: [0, 0, 38 mm], z: [0, 0, 1])
+}

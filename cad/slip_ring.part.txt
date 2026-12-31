@@ -1,0 +1,11 @@
+partdown 3
+part "Slip ring" {
+  color "#3a3d42"
+  mass 6 g
+  bought
+  designation "Capsule slip ring 12 mm, 6 wires"
+  // rough: only the 12 x 17 mm body is drawn; the flange, turning end and wires are unknown.
+  sketch plan on xy { body = circle(d: 12 mm) }
+  body = extrude(plan, 17 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

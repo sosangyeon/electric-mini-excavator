@@ -1,0 +1,31 @@
+partdown 3
+part "티핑 링크" {
+  material "PETG"
+  color "#5b6470"
+  made by print
+  or made by print, material "PLA"
+  or made by laser, material "6061-T6"
+
+  param length = 36 mm in 32..40 mm "핀 사이 거리"
+  param plate_t = 3 mm in 2.5..4 mm "판 두께"
+  param pin_d = 3 mm in 2.9..3.2 mm "핀 구멍 (박음)"
+
+  // Drawn as the right-hand plate: the rod pin is on the X axis, the plate 13.1 mm out, outside the guide link
+  sketch plate_plan on yz(13.1 mm) { outline = slot(from: [0, 0], to: [-length, 0], width: 10 mm) }
+  plate = extrude(plate_plan, plate_t)
+
+  sketch hole_plan on yz {
+    rod_hole = circle(d: pin_d)
+    bucket_hole = circle(d: pin_d, center: [-length, 0])
+  }
+  pin_holes = cut(hole_plan)
+
+  frame print_bed = place(plate.start, at: [0, 0])
+  frame rod_pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0.7285, 0.685])
+  frame bucket_pin = place(origin: [0, -36 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+  // The second plate is this one turned half a turn about the line through its pins
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame flip = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame rod_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bucket_seat = place(origin: [0, -36 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

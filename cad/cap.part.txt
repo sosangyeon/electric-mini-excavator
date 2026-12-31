@@ -1,0 +1,71 @@
+partdown 3
+part "Upper ring" {
+  material "PLA"
+  color "#e0a526"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+
+  param outer_r = 45 mm in 42..50 mm "Outer radius"
+  param inner_r = 37 mm in 31..39 mm "Skirt inner radius"
+  param top_z = 21.6 mm in 20..26 mm "Height of the top face above the deck"
+  param plate_t = 5 mm in 4..8 mm "Top plate thickness"
+  param race_z = 11.5 mm in 10..14 mm "Height of the ball circle"
+  param ball_d = 4 mm in 3..5 mm "Ball diameter"
+  param ball_gap = 0.1 mm in 0..0.3 mm "Clearance around each ball"
+  param slip_d = 12.3 mm in 12..13 mm "Slip ring bore"
+  param flange_d = 24.5 mm in 13..26 mm "Recess for a slip ring flange"
+  param pinion_x = 54 mm in 50..60 mm "Pinion axis from the centre"
+  param motor_w = 12.3 mm in 12..13 mm "Motor pocket width"
+
+  let race_r = inner_r - 0.5 mm
+  let reach = (ball_d / 2 + ball_gap) * sqrt(2)
+  let half_v = race_r + reach - inner_r
+  let plate_z = top_z - plate_t
+  let floor_z = 7.8 mm
+  let seat_z = 9.8 mm
+
+  // The top plate, the skirt with the upper flank of the ball race, and a boss that hangs in the centre hole to hold the slip ring.
+  // rough: the slip ring's flange and turning end are unknown; the recess takes a flange up to 24 mm, and the ledge at the bottom stops a 17 mm body.
+  sketch ring_section on xz {
+    section = polygon([[4.5 mm, 1.4 mm], [11 mm, 1.4 mm], [11 mm, plate_z], [inner_r, plate_z], [inner_r, race_z + half_v], [race_r + reach, race_z], [outer_r, race_z], [outer_r, top_z], [flange_d / 2, top_z], [flange_d / 2, top_z - 2.2 mm], [slip_d / 2, top_z - 2.2 mm], [slip_d / 2, 2.4 mm], [4.5 mm, 2.4 mm]])
+  }
+  ring = revolve(ring_section, axis: y)
+
+  // The motor stands in a lug on the right, with its shaft going down to the pinion.
+  sketch lug_low_plan on xy(floor_z) { low = rect(13.5 mm, 24 mm, center: [52.05 mm, 0]) }
+  lug_low = extrude(lug_low_plan, race_z - floor_z + 1 mm)
+  sketch lug_high_plan on xy(race_z) { high = rect(16.8 mm, 24 mm, center: [50.4 mm, 0]) }
+  lug_high = extrude(lug_high_plan, top_z - race_z)
+  // A wall round the outer side of the pinion, meant to keep fingers out of the mesh.
+  // why: it is cut back to 49.3 mm from the centre so it clears the ring gear's tooth tips at 48.5 mm.
+  sketch guard_plan on xy(1 mm) {
+    block = rect(15.3 mm, 22 mm, center: [57.15 mm, 0])
+    pinion_room = circle(d: 16.6 mm, center: [pinion_x, 0])
+    gear_room = circle(d: 98.6 mm)
+    guard_shape = block - pinion_room - gear_room
+  }
+  guard = extrude(guard_plan, floor_z - 1 mm)
+  // why: the pocket is open outward so a plate can clamp the motor against its back wall.
+  sketch pocket_plan on xy(top_z) { pocket = rect(12 mm, motor_w, center: [pinion_x + 1 mm, 0]) }
+  motor_pocket = cut(pocket_plan, depth: top_z - seat_z)
+  frame shaft_axis = place(origin: [pinion_x, 0, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  shaft_hole = hole(shaft_axis, at: [0, 0], d: 4.5 mm)
+
+  // I2: six M3 threads on a 60 mm circle for the upper body.
+  body_threads = hole(ring.top, at: ring(center: [0, 0], d: 60 mm, count: 6), thread: "M3")
+  // Screws from the top pull the clamp ring up, closing the ball race.
+  clamp_holes = hole(ring.top, at: ring(center: [0, 0], d: 84 mm, count: 6, start: 30 deg), d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 4 mm)
+  // Threads for the two screws of the motor's clamp plate.
+  frame plate_face = place(origin: [58.8 mm, 0, 15.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+  plate_threads = hole(plate_face, at: [[-9 mm, 0], [9 mm, 0]], thread: "M3", depth: 8 mm)
+
+  frame axis_seat = place(origin: [0, 0, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_seat = place(origin: [0, 0, race_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame slip_seat = place(origin: [0, 0, 2.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [pinion_x, 0, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_screw_seats = axis(clamp_holes, at: ring.top)
+  frame plate_seat = place(origin: [58.8 mm, 0, 15.7 mm], z: [1, 0, 0], x: [0, 1, 0])
+
+  // why: top face down, so the ball race needs the least support
+  frame print_bed = place(origin: [0, 0, 21.6 mm], z: [0, 0, 1])
+}

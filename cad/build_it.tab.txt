@@ -1,0 +1,1323 @@
+{
+ "title": "Build it",
+ "about": "부품을 출력하고 굴착기를 조립하기",
+ "show": "build",
+ "format": "4.163",
+ "buy": [
+  {
+   "name": "{material} 필라멘트 1.75 mm",
+   "parts": [
+    "chassis.part",
+    "sprocket.part",
+    "slider.part",
+    "idler.part",
+    "roller.part",
+    "link.part",
+    "lower_ring.part",
+    "cap.part",
+    "clamp_ring.part",
+    "pinion.part",
+    "clamp_plate.part",
+    "frame.part",
+    "lid.part",
+    "console.part",
+    "engine_cover.part",
+    "muffler.part",
+    "seat.part",
+    "stick.part",
+    "canopy.part",
+    "strap.part",
+    "post.part",
+    "housing_half.part",
+    "rod.part",
+    "ring.part",
+    "boom.part",
+    "arm.part",
+    "bucket.part",
+    "guide_link.part",
+    "tip_link.part",
+    "blade.part"
+   ],
+   "note": "약 {parts.mass as mass}, 서포트 제외. 트랙 핀으로 쓸 3.2 m도 여기서 자릅니다.",
+   "inputs": [
+    "material = PETG or PLA or ABS"
+   ]
+  },
+  {
+   "name": "전선 0.14~0.2 mm² (AWG 26~24), 여러 색",
+   "note": "모터 8개에 2가닥씩, 모두 약 4 m"
+  },
+  {
+   "name": "2핀 커넥터 한 쌍",
+   "count": 8,
+   "note": "모터마다 하나"
+  },
+  {
+   "name": "케이블 타이 2.5 mm 폭",
+   "count": 6
+  },
+  {
+   "name": "수축 튜브 2 mm",
+   "note": "약 0.5 m"
+  },
+  {
+   "name": "실납"
+  },
+  {
+   "name": "플라스틱에 쓸 수 있는 그리스",
+   "note": "구슬 홈, 톱니, 스크류에 얇게"
+  }
+ ],
+ "tools": [
+  "2.5 mm 육각 렌치",
+  "5.5 mm 스패너",
+  "작은 십자 드라이버",
+  "작은 망치",
+  "니퍼",
+  "인두",
+  "핀셋"
+ ],
+ "flexible": [
+  "link_r0",
+  "link_r1",
+  "link_r2",
+  "link_r3",
+  "link_r4",
+  "link_r5",
+  "link_r6",
+  "link_r7",
+  "link_r8",
+  "link_r9",
+  "link_r10",
+  "link_r11",
+  "link_r12",
+  "link_r13",
+  "link_r14",
+  "link_r15",
+  "link_r16",
+  "link_r17",
+  "link_r18",
+  "link_r19",
+  "link_r20",
+  "link_r21",
+  "link_r22",
+  "link_r23",
+  "link_r24",
+  "link_r25",
+  "link_r26",
+  "link_r27",
+  "link_r28",
+  "link_r29",
+  "link_r30",
+  "link_r31",
+  "link_r32",
+  "link_r33",
+  "link_r34",
+  "link_r35",
+  "link_r36",
+  "link_r37",
+  "link_r38",
+  "link_r39",
+  "link_l0",
+  "link_l1",
+  "link_l2",
+  "link_l3",
+  "link_l4",
+  "link_l5",
+  "link_l6",
+  "link_l7",
+  "link_l8",
+  "link_l9",
+  "link_l10",
+  "link_l11",
+  "link_l12",
+  "link_l13",
+  "link_l14",
+  "link_l15",
+  "link_l16",
+  "link_l17",
+  "link_l18",
+  "link_l19",
+  "link_l20",
+  "link_l21",
+  "link_l22",
+  "link_l23",
+  "link_l24",
+  "link_l25",
+  "link_l26",
+  "link_l27",
+  "link_l28",
+  "link_l29",
+  "link_l30",
+  "link_l31",
+  "link_l32",
+  "link_l33",
+  "link_l34",
+  "link_l35",
+  "link_l36",
+  "link_l37",
+  "link_l38",
+  "link_l39",
+  "balls"
+ ],
+ "inputs": [],
+ "steps": [
+  {
+   "title": "주행 모터 2개 끼우기",
+   "note": "모터 단자에 전선 2가닥씩 먼저 납땜합니다.\n모터를 가운데에서 바깥쪽으로 밀어 끝 벽에 닿게 합니다.\n전선은 뒤 벽 구멍으로 빼 둡니다.",
+   "moves": [
+    {
+     "on": "chassis",
+     "up": "+z"
+    },
+    {
+     "add": "motor_r",
+     "on": "chassis",
+     "from": "+y",
+     "slide": [
+      "-30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "shaft_r",
+     "on": "motor_r",
+     "from": "+x"
+    },
+    {
+     "add": "motor_l",
+     "on": "chassis",
+     "from": "+y",
+     "slide": [
+      "30 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "shaft_l",
+     "on": "motor_l",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "모터 고정 나사 조이기",
+   "note": "M3 x 12 나사를 위에서 넣어 모터가 흔들리지 않을 만큼만 조입니다.\n세게 조이면 출력물이 갈라질 수 있습니다.",
+   "moves": [
+    {
+     "add": "clamp_screw_r",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "clamp_screw_l",
+     "on": "chassis",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "스프로킷을 모터 축에 끼우기",
+   "note": "축의 평평한 면과 구멍의 평평한 면을 맞춰 손으로 눌러 끼웁니다.",
+   "moves": [
+    {
+     "add": "sprocket_r",
+     "on": "motor_r",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "sprocket_l",
+     "on": "motor_l",
+     "from": "-x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "롤러 8개 달기",
+   "note": "롤러마다 M3 x 35 나사를 축으로 끼웁니다.\n롤러가 손으로 돌 때까지만 조입니다.",
+   "moves": [
+    {
+     "add": [
+      "roller_r0",
+      "roller_r1",
+      "roller_r2",
+      "roller_r3"
+     ],
+     "on": "chassis",
+     "from": "+x"
+    },
+    {
+     "add": "roller_axles_r",
+     "on": "chassis",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "roller_l0",
+      "roller_l1",
+      "roller_l2",
+      "roller_l3"
+     ],
+     "on": "chassis",
+     "from": "-x"
+    },
+    {
+     "add": "roller_axles_l",
+     "on": "chassis",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "장력 볼트와 슬라이더 넣기",
+   "note": "M3 너트를 프레임 아래쪽 자리에 넣습니다.\n육각 볼트 머리를 슬라이더의 육각 홈에 끼웁니다.\n슬라이더를 앞에서 홈에 밀어 넣으면서 너트를 돌려 볼트를 물립니다.",
+   "moves": [
+    {
+     "add": "tension_nut_r",
+     "on": "chassis",
+     "from": "-z"
+    },
+    {
+     "add": "tension_nut_l",
+     "on": "chassis",
+     "from": "-z"
+    },
+    {
+     "add": "tension_bolt_r",
+     "on": "slider_r",
+     "from": "+y"
+    },
+    {
+     "add": "tension_bolt_l",
+     "on": "slider_l",
+     "from": "+y"
+    },
+    {
+     "add": "slider_r",
+     "on": "chassis",
+     "from": "-y"
+    },
+    {
+     "add": "slider_l",
+     "on": "chassis",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "아이들러 2개 달기",
+   "note": "아이들러를 슬라이더 옆에 대고 M3 x 35 나사를 축으로 끼웁니다.\n손으로 돌 때까지만 조입니다.",
+   "moves": [
+    {
+     "add": "idler_r",
+     "on": "slider_r",
+     "from": "+x"
+    },
+    {
+     "add": "idler_axle_r",
+     "on": "slider_r",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "idler_l",
+     "on": "slider_l",
+     "from": "-x"
+    },
+    {
+     "add": "idler_axle_l",
+     "on": "slider_l",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "오른쪽 트랙을 이어 감기",
+   "note": "1.75 mm 필라멘트를 40 mm 길이로 80개 자릅니다.\n링크 40개를 이 핀으로 이어 띠를 만듭니다.\n띠를 스프로킷, 롤러, 아이들러에 감고 마지막 핀을 끼웁니다.\n링크 돌기가 바퀴 홈에 들어가야 합니다.",
+   "moves": [
+    {
+     "add": [
+      "link_r0",
+      "link_r1",
+      "link_r2",
+      "link_r3",
+      "link_r4",
+      "link_r5",
+      "link_r6",
+      "link_r7",
+      "link_r8",
+      "link_r9",
+      "link_r10",
+      "link_r11",
+      "link_r12",
+      "link_r13",
+      "link_r14",
+      "link_r15",
+      "link_r16",
+      "link_r17",
+      "link_r18",
+      "link_r19",
+      "link_r20",
+      "link_r21",
+      "link_r22",
+      "link_r23",
+      "link_r24",
+      "link_r25",
+      "link_r26",
+      "link_r27",
+      "link_r28",
+      "link_r29",
+      "link_r30",
+      "link_r31",
+      "link_r32",
+      "link_r33",
+      "link_r34",
+      "link_r35",
+      "link_r36",
+      "link_r37",
+      "link_r38",
+      "link_r39"
+     ],
+     "on": "chassis",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "왼쪽 트랙을 감고 장력 맞추기",
+   "note": "왼쪽도 같은 방법으로 감습니다.\n스패너로 장력 너트를 돌려 아이들러를 앞으로 밉니다.\n트랙이 처지지 않고 손으로 돌 때 멈춥니다.\n핀이 빠지면 양 끝을 인두로 살짝 눌러 넓힙니다.",
+   "moves": [
+    {
+     "add": [
+      "link_l0",
+      "link_l1",
+      "link_l2",
+      "link_l3",
+      "link_l4",
+      "link_l5",
+      "link_l6",
+      "link_l7",
+      "link_l8",
+      "link_l9",
+      "link_l10",
+      "link_l11",
+      "link_l12",
+      "link_l13",
+      "link_l14",
+      "link_l15",
+      "link_l16",
+      "link_l17",
+      "link_l18",
+      "link_l19",
+      "link_l20",
+      "link_l21",
+      "link_l22",
+      "link_l23",
+      "link_l24",
+      "link_l25",
+      "link_l26",
+      "link_l27",
+      "link_l28",
+      "link_l29",
+      "link_l30",
+      "link_l31",
+      "link_l32",
+      "link_l33",
+      "link_l34",
+      "link_l35",
+      "link_l36",
+      "link_l37",
+      "link_l38",
+      "link_l39"
+     ],
+     "on": "chassis",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "하부 링을 덱에 고정하기",
+   "note": "톱니가 있는 하부 링을 덱 위에 놓고 구멍 6개를 맞춥니다.\nM3 x 10 나사 6개를 덱 아래에서 위로 조입니다.\n앞쪽 나사는 다음 단계의 액추에이터에 가려지므로 지금 꼭 조입니다.",
+   "moves": [
+    {
+     "add": "lower",
+     "on": "chassis",
+     "from": "+z"
+    },
+    {
+     "add": "i1_screws",
+     "on": "lower",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "스크류 모터 5개에 전선 달기",
+   "note": "스크류 모터마다 전선 2가닥을 납땜합니다.\n모터를 하우징 반쪽의 자리에 놓고 전선을 뒤쪽 구멍으로 뺍니다.\n인두 끝은 뜨거우니 받침대에 두고 작업합니다.",
+   "moves": [
+    {
+     "add": "bc_motor",
+     "on": "bc_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "ac_motor",
+     "on": "ac_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "kc_motor",
+     "on": "kc_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "sc_motor",
+     "on": "sc_shell_a",
+     "from": "-z"
+    },
+    {
+     "add": "bl_motor",
+     "on": "bl_shell_a",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "로드에 M4 너트 끼우기",
+   "note": "M4 황동 너트를 로드 옆 홈에 밀어 넣습니다.",
+   "moves": [
+    {
+     "add": "bc_nut",
+     "on": "bc_rod",
+     "from": "+x"
+    },
+    {
+     "add": "ac_nut",
+     "on": "ac_rod",
+     "from": "+x"
+    },
+    {
+     "add": "kc_nut",
+     "on": "kc_rod",
+     "from": "+x"
+    },
+    {
+     "add": "sc_nut",
+     "on": "sc_rod",
+     "from": "+z"
+    },
+    {
+     "add": "bl_nut",
+     "on": "bl_rod",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "로드를 스크류에 돌려 끼우기",
+   "note": "로드를 스크류에 대고 모터 축을 손으로 돌려 끝까지 감습니다.\n로드의 리브를 하우징 홈에 맞춥니다.\n스크류에 그리스를 얇게 바릅니다.",
+   "moves": [
+    {
+     "add": "bc_rod",
+     "on": "bc_motor",
+     "from": [
+      0,
+      -0.9933,
+      0.1153
+     ]
+    },
+    {
+     "add": "ac_rod",
+     "on": "ac_motor",
+     "from": [
+      0,
+      -0.7547,
+      -0.656
+     ]
+    },
+    {
+     "add": "kc_rod",
+     "on": "kc_motor",
+     "from": [
+      0,
+      -0.4668,
+      -0.8844
+     ]
+    },
+    {
+     "add": "sc_rod",
+     "on": "sc_motor",
+     "from": "-y"
+    },
+    {
+     "add": "bl_rod",
+     "on": "bl_motor",
+     "from": [
+      0,
+      -0.9973,
+      0.0731
+     ]
+    }
+   ]
+  },
+  {
+   "title": "하우징을 닫고 링과 나사 조이기",
+   "note": "다른 반쪽을 덮고 앞 링을 끼웁니다.\nM2 나사 2개를 양쪽에서 조입니다.\n로드가 손으로 밀리지 않고 스크류를 돌릴 때만 움직여야 합니다.",
+   "moves": [
+    {
+     "add": "bc_shell_b",
+     "on": "bc_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "bc_ring",
+     "on": "bc_shell_a",
+     "from": [
+      0,
+      -0.9933,
+      0.1153
+     ]
+    },
+    {
+     "add": "bc_screw_a",
+     "on": "bc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "+x"
+    },
+    {
+     "add": "bc_screw_b",
+     "on": "bc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "-x"
+    },
+    {
+     "add": "ac_shell_b",
+     "on": "ac_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "ac_ring",
+     "on": "ac_shell_a",
+     "from": [
+      0,
+      -0.7547,
+      -0.656
+     ]
+    },
+    {
+     "add": "ac_screw_a",
+     "on": "ac_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "+x"
+    },
+    {
+     "add": "ac_screw_b",
+     "on": "ac_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "-x"
+    },
+    {
+     "add": "kc_shell_b",
+     "on": "kc_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "kc_ring",
+     "on": "kc_shell_a",
+     "from": [
+      0,
+      -0.4668,
+      -0.8844
+     ]
+    },
+    {
+     "add": "kc_screw_a",
+     "on": "kc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "+x"
+    },
+    {
+     "add": "kc_screw_b",
+     "on": "kc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "-x"
+    },
+    {
+     "add": "sc_shell_b",
+     "on": "sc_shell_a",
+     "from": "-z"
+    },
+    {
+     "add": "sc_ring",
+     "on": "sc_shell_a",
+     "from": "-y"
+    },
+    {
+     "add": "sc_screw_a",
+     "on": "sc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "+z"
+    },
+    {
+     "add": "sc_screw_b",
+     "on": "sc_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "-z"
+    },
+    {
+     "add": "bl_shell_b",
+     "on": "bl_shell_a",
+     "from": "-x"
+    },
+    {
+     "add": "bl_ring",
+     "on": "bl_shell_a",
+     "from": [
+      0,
+      -0.9973,
+      0.0731
+     ]
+    },
+    {
+     "add": "bl_screw_a",
+     "on": "bl_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "+x"
+    },
+    {
+     "add": "bl_screw_b",
+     "on": "bl_shell_a",
+     "by": "screw",
+     "with": "screwdriver",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "블레이드 액추에이터 넣기",
+   "note": "스트로크 20 mm 액추에이터를 앞 벽 홈으로 넣습니다.\n모터 쪽 눈을 덱 아래 판 사이에 맞추고 3 x 14 mm 핀을 옆에서 끼웁니다.\n전선은 가운데 구멍 쪽으로 보냅니다.",
+   "moves": [
+    {
+     "add": "bl_shell_a",
+     "on": "chassis",
+     "from": "-y"
+    },
+    {
+     "add": "pin_blade_anchor",
+     "on": "chassis",
+     "from": "-z",
+     "slide": [
+      "20 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "블레이드 달기",
+   "note": "블레이드 팔을 프레임 앞 러그 안쪽에 댑니다.\n3 x 12 mm 핀을 안쪽에서 바깥쪽으로 끼웁니다.\n로드 눈은 블레이드 가운데에 3 x 14 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "blade",
+     "on": "chassis",
+     "from": "-y"
+    },
+    {
+     "add": "pin_blade_r",
+     "on": "blade",
+     "from": "-z",
+     "slide": [
+      "-14 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "pin_blade_l",
+     "on": "blade",
+     "from": "-z",
+     "slide": [
+      "14 mm",
+      0,
+      0
+     ],
+     "by": "press",
+     "with": "hammer"
+    },
+    {
+     "add": "pin_blade_lug",
+     "on": "blade",
+     "from": "+x",
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "선회 모터와 피니언 달기",
+   "note": "모터를 상부 링 옆 자리에 축이 아래로 가게 세웁니다.\n고정판을 M3 x 10 나사 2개로 조입니다.\n피니언을 축의 평평한 면에 맞춰 눌러 끼웁니다.",
+   "moves": [
+    {
+     "add": "slew_motor",
+     "on": "cap",
+     "from": [
+      0.966,
+      0.259,
+      0
+     ]
+    },
+    {
+     "add": "slew_shaft",
+     "on": "slew_motor",
+     "from": "-z"
+    },
+    {
+     "add": "plate",
+     "on": "cap",
+     "from": [
+      0.966,
+      0.259,
+      0
+     ]
+    },
+    {
+     "add": "plate_screws",
+     "on": "plate",
+     "by": "screw",
+     "with": "hex_key",
+     "from": [
+      0.966,
+      0.259,
+      0
+     ]
+    },
+    {
+     "add": "pinion",
+     "on": "slew_motor",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "슬립링 끼우기",
+   "note": "슬립링을 상부 링 가운데 구멍에 위에서 꽂습니다.\n아래쪽 전선 6가닥은 구멍 아래로 늘어뜨립니다.",
+   "moves": [
+    {
+     "add": "slip",
+     "on": "cap",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "클램프 링과 쇠구슬 넣기",
+   "note": "클램프 링을 하부 링 허브에 위에서 걸칩니다.\n홈에 그리스를 바르고 4 mm 쇠구슬 56개를 한 줄로 놓습니다.\n구슬은 작아서 삼킬 수 있으니 아이 손이 닿지 않게 둡니다.",
+   "moves": [
+    {
+     "add": "clamp",
+     "on": "lower",
+     "from": "+z"
+    },
+    {
+     "add": "balls",
+     "on": "lower",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "상부 링을 얹고 조이기",
+   "note": "슬립링 전선을 덱 구멍으로 내리면서 상부 링을 얹습니다.\n피니언이 톱니에 물리게 합니다.\nM3 x 10 나사 6개로 클램프 링을 당겨 올립니다.\n링이 덜컹거리지 않고 손으로 돌 때 멈춥니다.",
+   "moves": [
+    {
+     "add": "cap",
+     "on": "lower",
+     "from": "+z"
+    },
+    {
+     "add": "clamp_screws",
+     "on": "cap",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "하부 전선 6가닥 잇기",
+   "note": "슬립링 아래 전선을 주행 모터 2개와 블레이드 모터에 잇습니다.\n덱 아래 막대에 케이블 타이로 묶어 당겨도 풀리지 않게 합니다.\n맨 전선끼리 닿지 않게 수축 튜브를 씌웁니다.",
+   "show": [
+    "chassis",
+    "slip"
+   ]
+  },
+  {
+   "title": "캐노피를 상부 프레임에 세우기",
+   "note": "기둥 4개를 바닥 소켓에 꽂습니다.\nM3 x 12 나사 4개를 바닥 아래에서 위로 조입니다.",
+   "moves": [
+    {
+     "add": "canopy",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "canopy_screws",
+     "on": "body",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "상부 프레임을 상부 링에 고정하기",
+   "note": "선회 모터가 바닥 구멍으로 올라오게 맞춰 얹습니다.\n슬립링 위쪽 전선을 가운데 구멍으로 올립니다.\nM3 x 8 나사 6개를 위에서 조입니다.",
+   "moves": [
+    {
+     "add": "body",
+     "on": "cap",
+     "from": "+z"
+    },
+    {
+     "add": "i2_screws",
+     "on": "body",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "스윙 포스트 달기",
+   "note": "포스트의 너클을 앞쪽 위아래 귀 사이에 넣습니다.\n5 x 50 mm 핀을 위에서 두드려 끼웁니다.\n포스트가 좌우로 가볍게 돌아야 합니다.",
+   "moves": [
+    {
+     "add": "post",
+     "on": "body",
+     "from": "-y"
+    },
+    {
+     "add": "pin_pivot",
+     "on": "body",
+     "from": "+z",
+     "by": "press",
+     "with": "hammer"
+    }
+   ]
+  },
+  {
+   "title": "스윙 액추에이터 달기",
+   "note": "스트로크 30 mm 액추에이터를 씁니다.\n모터 쪽은 프레임 판 사이에 3 x 18 mm 핀으로 답니다.\n로드 쪽은 포스트 포크에 3 x 14 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "sc_shell_a",
+     "on": "body",
+     "from": "+x"
+    },
+    {
+     "add": "pin_anchor",
+     "on": "body",
+     "by": "press",
+     "with": "hammer",
+     "from": "+z"
+    },
+    {
+     "add": "pin_lug",
+     "on": "post",
+     "by": "press",
+     "with": "hammer",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "배터리 홀더 고정하기",
+   "note": "아직 전지는 넣지 않습니다.\n홀더를 뒤쪽 울타리 안에 놓고 띠를 M3 x 12 나사 2개로 조입니다.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "strap",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "strap_screws",
+     "on": "strap",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "드라이버 납땜 후 보드 꽂기",
+   "note": "드라이버 4개는 꽂기 전에 전선을 먼저 납땜합니다: 전원 2가닥, 신호 4가닥, 모터 출력 4가닥.\n인두 끝은 뜨거우니 받침대에 두고 작업합니다.\nESP32는 울타리 안에 놓습니다.\n납땜한 드라이버는 양 끝 홈에 세워 꽂고, 강압 모듈도 홈에 꽂습니다.\n보드 크기가 자리와 다르면 억지로 누르지 않습니다.",
+   "moves": [
+    {
+     "add": "esp32",
+     "on": "body",
+     "from": "-x",
+     "slide": [
+      0,
+      0,
+      "25 mm"
+     ]
+    },
+    {
+     "add": [
+      "driver_0",
+      "driver_1",
+      "driver_2",
+      "driver_3"
+     ],
+     "on": "body",
+     "from": "-x",
+     "slide": [
+      0,
+      0,
+      "25 mm"
+     ]
+    },
+    {
+     "add": "buck",
+     "on": "body",
+     "from": "-x",
+     "slide": [
+      0,
+      0,
+      "25 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "붐 액추에이터를 포스트에 달기",
+   "note": "스트로크 40 mm 액추에이터를 씁니다.\n모터 쪽 눈을 포스트 아래 러그에 3 x 20 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "bc_shell_a",
+     "on": "post",
+     "from": "-y"
+    },
+    {
+     "add": "pin_boom_cyl",
+     "on": "post",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "붐을 포스트에 달기",
+   "note": "붐 아래 끝을 포스트의 두 판 사이에 넣고 4 x 32 mm 핀을 끼웁니다.\n로드 눈을 붐 아래 러그에 3 x 15 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "boom",
+     "on": "post",
+     "from": "-y"
+    },
+    {
+     "add": "pin_foot",
+     "on": "post",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    },
+    {
+     "add": "pin_boom_rod",
+     "on": "boom",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "암 액추에이터를 붐에 달기",
+   "note": "끝 멈춤이 30 mm인 액추에이터를 씁니다.\n40 mm짜리를 달면 버킷이 블레이드에 닿을 수 있습니다.\n모터 쪽 눈을 붐 위 러그에 3 x 15 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "ac_shell_a",
+     "on": "boom",
+     "from": [
+      0,
+      -0.656,
+      0.7547
+     ]
+    },
+    {
+     "add": "pin_arm_cyl",
+     "on": "boom",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "암 달기",
+   "note": "암을 붐 끝 포크에 넣고 4 x 26 mm 핀을 끼웁니다.\n암 뒤쪽 홈에 로드 눈을 넣고 3 x 13 mm 핀을 끼웁니다.",
+   "moves": [
+    {
+     "add": "arm",
+     "on": "boom",
+     "from": "-y"
+    },
+    {
+     "add": "pin_arm",
+     "on": "boom",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    },
+    {
+     "add": "pin_arm_rod",
+     "on": "arm",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "버킷과 링크 달기",
+   "note": "버킷을 암 끝에 4 x 22 mm 핀으로 답니다.\n가이드 링크 2장은 암에 3 x 25 mm 핀으로 답니다.\n티핑 링크 2장은 버킷에 3 x 32 mm 핀으로 답니다.",
+   "moves": [
+    {
+     "add": "bucket",
+     "on": "arm",
+     "from": "-z"
+    },
+    {
+     "add": "pin_bucket",
+     "on": "bucket",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    },
+    {
+     "add": "guide_a",
+     "on": "arm",
+     "from": "+x"
+    },
+    {
+     "add": "guide_b",
+     "on": "arm",
+     "from": "-x"
+    },
+    {
+     "add": "pin_guide",
+     "on": "guide_a",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    },
+    {
+     "add": "tip_a",
+     "on": "bucket",
+     "from": "+x"
+    },
+    {
+     "add": "tip_b",
+     "on": "bucket",
+     "from": "-x"
+    },
+    {
+     "add": "pin_tip",
+     "on": "tip_a",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "버킷 액추에이터 달기",
+   "note": "스트로크 40 mm 액추에이터를 씁니다.\n모터 쪽은 암 위 러그에 3 x 13 mm 핀으로 답니다.\n로드 눈, 가이드 링크, 티핑 링크를 3 x 32 mm 핀 하나로 꿰어 잇습니다.",
+   "moves": [
+    {
+     "add": "kc_shell_a",
+     "on": "arm",
+     "from": [
+      0,
+      -0.8844,
+      0.4668
+     ]
+    },
+    {
+     "add": "pin_bucket_cyl",
+     "on": "arm",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    },
+    {
+     "add": "pin_rod",
+     "on": "tip_a",
+     "by": "press",
+     "with": "hammer",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "전선을 보드에 잇기",
+   "note": "드라이버에 미리 달아 둔 출력 전선을 모터 8개의 전선과 2핀 커넥터로 잇습니다.\n붐, 암, 버킷 전선 6가닥은 앞벽 홈을 지나 막대에 케이블 타이로 묶습니다.\n관절마다 전선을 10 mm쯤 느슨하게 둡니다.\n모터 정격이 6 V이므로 2셀 전압을 그대로 걸지 않게 출력을 제한합니다.",
+   "show": [
+    "body",
+    "esp32",
+    "driver_0",
+    "driver_1",
+    "driver_2",
+    "driver_3",
+    "buck"
+   ]
+  },
+  {
+   "title": "전지를 넣고 하나씩 움직여 보기",
+   "note": "끼일 수 있습니다: 액추에이터는 손가락을 다칠 만큼 세게 밉니다.\n전원이 들어온 동안 관절, 트랙, 톱니에 손을 대지 않습니다.\n극성을 확인하고 보호 회로가 있는 전지를 넣습니다.\n모터를 하나씩 짧게 돌려 방향과 끝 멈춤을 확인합니다.",
+   "show": [
+    "battery"
+   ]
+  },
+  {
+   "title": "덮개 3개 닫기",
+   "note": "좌측 덮개와 우측 덮개는 M3 x 6 나사 1개씩으로 고정합니다.\n엔진 덮개는 양옆에서 M3 x 6 나사 2개로 고정합니다.\n전선이 덮개에 눌리지 않게 통로로 정리합니다.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "body",
+     "from": "-x",
+     "slide": [
+      0,
+      0,
+      "50 mm"
+     ]
+    },
+    {
+     "add": "lid_screw",
+     "on": "lid",
+     "by": "screw",
+     "with": "hex_key",
+     "from": "-y"
+    },
+    {
+     "add": "console",
+     "on": "body",
+     "from": "+z"
+    },
+    {
+     "add": "console_screw",
+     "on": "console",
+     "by": "screw",
+     "with": "hex_key",
+     "from": "+x"
+    },
+    {
+     "add": "engine",
+     "on": "body",
+     "from": "+y",
+     "slide": [
+      0,
+      0,
+      "45 mm"
+     ]
+    },
+    {
+     "add": "engine_screw_r",
+     "on": "engine",
+     "by": "screw",
+     "with": "hex_key",
+     "from": "+x"
+    },
+    {
+     "add": "engine_screw_l",
+     "on": "engine",
+     "by": "screw",
+     "with": "hex_key",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "시트, 조이스틱, 머플러 끼우기",
+   "note": "핀을 구멍에 눌러 끼웁니다.\n헐거우면 접착제를 한 방울 씁니다.",
+   "moves": [
+    {
+     "add": "seat",
+     "on": "lid",
+     "from": "-x",
+     "by": "press",
+     "with": "hand",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": [
+      "stick_left",
+      "stick_right"
+     ],
+     "on": "body",
+     "from": "-x",
+     "by": "press",
+     "with": "hand",
+     "slide": [
+      0,
+      0,
+      "45 mm"
+     ]
+    },
+    {
+     "add": "muffler",
+     "on": "engine",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  }
+ ]
+}

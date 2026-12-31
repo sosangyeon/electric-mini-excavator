@@ -1,0 +1,22 @@
+partdown 3
+part "머플러 (더미)" {
+  material "PETG"
+  color "#2b2f36"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  // A dummy muffler: the peg presses into the engine cover's top.
+  sketch peg_plan on xy { outline = circle(d: 5.3 mm) }
+  peg = extrude(peg_plan, 1.6 mm, down: true)
+  sketch can_plan on xy { outline = circle(d: 12 mm) }
+  can = extrude(can_plan, 14 mm)
+  sketch pipe_plan on xy(14 mm) { outline = circle(d: 5 mm) }
+  pipe = extrude(pipe_plan, 8 mm)
+  // why: rounded, because it stands up where a hand comes down
+  pipe_rim = fillet(edges(pipe.end, pipe.sides), 1.5 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // why: standing on its peg needs no supports
+  frame print_bed = place(origin: [0, 0, -1.6 mm], z: [0, 0, -1])
+}

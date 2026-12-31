@@ -1,0 +1,12 @@
+partdown 3
+part "ESP32 개발 보드" {
+  material "FR4"
+  color "#1f5d3a"
+  mass 10 g
+  bought
+  designation "ESP32 DevKit board, 30 pin"
+  // rough: a plain 55 x 28 x 13 mm block; the real board's size is not confirmed
+  sketch plan on xy { outline = rect(28 mm, 55 mm) }
+  body = extrude(plan, 13 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

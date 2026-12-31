@@ -1,0 +1,137 @@
+partdown 3
+part "Track frame" {
+  material "PETG"
+  color "#e0a526"
+  made by print
+  or made by print(process: "SLS"), material "PA12"
+
+  let zc = 28.76 mm
+
+  // The right beam sits inside the track loop and carries its wheels.
+  sketch beam_r_plan on yz(40 mm) { side = slot(from: [-87 mm, zc], to: [91 mm, zc], width: 34 mm) }
+  beam_r = extrude(beam_r_plan, 22 mm)
+  // I3: the blade arm pivots on a 3 mm pin here.
+  sketch lug_r_plan on yz(47 mm) { lug = slot(from: [-94 mm, 16 mm], to: [-110 mm, 16 mm], width: 10 mm) }
+  blade_lug_r = extrude(lug_r_plan, 6 mm)
+
+  // The left beam sits inside the track loop and carries its wheels.
+  sketch beam_l_plan on yz(-62 mm) { side = slot(from: [-87 mm, zc], to: [91 mm, zc], width: 34 mm) }
+  beam_l = extrude(beam_l_plan, 22 mm)
+  // I3: the blade arm pivots on a 3 mm pin here.
+  sketch lug_l_plan on yz(-53 mm) { lug = slot(from: [-94 mm, 16 mm], to: [-110 mm, 16 mm], width: 10 mm) }
+  blade_lug_l = extrude(lug_l_plan, 6 mm)
+
+  // I1: the swing bearing bolts to this deck, above the tracks.
+  sketch deck_plan on xy(58 mm) { deck = rect(106 mm, 140 mm, corner: 6 mm) }
+  deck = extrude(deck_plan, 4 mm)
+  // Webs carry the deck down to the beams.
+  sketch web_plan on xy(44 mm) { webs = rect(13 mm, 136 mm, center: [46.5 mm, 0]) + rect(13 mm, 136 mm, center: [-46.5 mm, 0]) }
+  webs = extrude(web_plan, 14.2 mm)
+  // Cross walls tie the two beams together.
+  sketch wall_plan on xy(22 mm) { walls = rect(82 mm, 4 mm, center: [0, 68 mm]) + rect(82 mm, 4 mm, center: [0, -68 mm]) }
+  cross_walls = extrude(wall_plan, 36.2 mm)
+
+  // The gearmotor slides in from the middle and stops against the end wall.
+  sketch motor_pocket_r_plan on yz(60 mm) { shape = rect(10.3 mm, 12.3 mm, center: [91 mm, zc]) }
+  motor_pocket_r = cut(motor_pocket_r_plan, depth: 20.1 mm)
+  // The shaft passes through the end wall.
+  sketch shaft_hole_r_plan on yz(62.1 mm) { shape = circle(d: 5 mm, center: [91 mm, zc]) }
+  shaft_hole_r = cut(shaft_hole_r_plan, depth: 2.2 mm)
+  // The idler slider runs in this channel, 0.2 mm clear all round.
+  sketch slider_channel_r_plan on yz(59.2 mm) { shape = rect(46.2 mm, 14.4 mm, center: [-81.1 mm, zc]) }
+  slider_channel_r = cut(slider_channel_r_plan, depth: 10.4 mm)
+  // The idler axle moves along this slot as the track is tensioned.
+  sketch axle_slot_r_plan on yz(62.1 mm) { shape = slot(from: [-95.5 mm, zc], to: [-86.5 mm, zc], width: 3.5 mm) }
+  axle_slot_r = cut(axle_slot_r_plan, depth: 3 mm)
+  // why: open below and inboard so a spanner reaches the tension nut.
+  sketch nut_window_r_plan on yz(59.2 mm) { shape = rect(18 mm, 25.2 mm, center: [-67 mm, 23.36 mm]) }
+  nut_window_r = cut(nut_window_r_plan, depth: 19.3 mm)
+  // I3: 3 mm pivot pin, 0.1 mm loose.
+  sketch blade_eye_hole_r_plan on yz(53.1 mm) { shape = circle(d: 3.2 mm, center: [-110 mm, 16 mm]) }
+  blade_eye_hole_r = cut(blade_eye_hole_r_plan, depth: 6.2 mm)
+  // The tension bolt slides in this hole behind the nut.
+  sketch bolt_hole_r_plan on xz(58 mm) { shape = circle(d: 3.4 mm, center: [54 mm, zc]) }
+  bolt_hole_r = cut(bolt_hole_r_plan, depth: 24 mm)
+  // Each roller turns on an M3 bolt screwed in here.
+  roller_holes_r = hole(beam_r.end, at: [[62 mm, -54 mm, 16.6 mm], [62 mm, -18 mm, 16.6 mm], [62 mm, 18 mm, 16.6 mm], [62 mm, 54 mm, 16.6 mm]], thread: "M3", depth: 13 mm)
+  frame roller_seats_r = axis(roller_holes_r, at: beam_r.end)
+  frame clamp_r = place(origin: [47 mm, 88 mm, 45.76 mm], z: [0, 0, 1])
+  // A screw from above pinches the motor in its pocket.
+  clamp_hole_r = hole(clamp_r, at: [0, 0], thread: "M3", depth: 11.5 mm)
+
+  // The gearmotor slides in from the middle and stops against the end wall.
+  sketch motor_pocket_l_plan on yz(-39.9 mm) { shape = rect(10.3 mm, 12.3 mm, center: [91 mm, zc]) }
+  motor_pocket_l = cut(motor_pocket_l_plan, depth: 20.1 mm)
+  // The shaft passes through the end wall.
+  sketch shaft_hole_l_plan on yz(-59.9 mm) { shape = circle(d: 5 mm, center: [91 mm, zc]) }
+  shaft_hole_l = cut(shaft_hole_l_plan, depth: 2.2 mm)
+  // The idler slider runs in this channel, 0.2 mm clear all round.
+  sketch slider_channel_l_plan on yz(-48.8 mm) { shape = rect(46.2 mm, 14.4 mm, center: [-81.1 mm, zc]) }
+  slider_channel_l = cut(slider_channel_l_plan, depth: 10.4 mm)
+  // The idler axle moves along this slot as the track is tensioned.
+  sketch axle_slot_l_plan on yz(-59.1 mm) { shape = slot(from: [-95.5 mm, zc], to: [-86.5 mm, zc], width: 3.5 mm) }
+  axle_slot_l = cut(axle_slot_l_plan, depth: 3 mm)
+  // why: open below and inboard so a spanner reaches the tension nut.
+  sketch nut_window_l_plan on yz(-39.9 mm) { shape = rect(18 mm, 25.2 mm, center: [-67 mm, 23.36 mm]) }
+  nut_window_l = cut(nut_window_l_plan, depth: 19.3 mm)
+  // I3: 3 mm pivot pin, 0.1 mm loose.
+  sketch blade_eye_hole_l_plan on yz(-46.9 mm) { shape = circle(d: 3.2 mm, center: [-110 mm, 16 mm]) }
+  blade_eye_hole_l = cut(blade_eye_hole_l_plan, depth: 6.2 mm)
+  // The tension bolt slides in this hole behind the nut.
+  sketch bolt_hole_l_plan on xz(58 mm) { shape = circle(d: 3.4 mm, center: [-54 mm, zc]) }
+  bolt_hole_l = cut(bolt_hole_l_plan, depth: 24 mm)
+  // Each roller turns on an M3 bolt screwed in here.
+  roller_holes_l = hole(beam_l.start, at: [[-62 mm, -54 mm, 16.6 mm], [-62 mm, -18 mm, 16.6 mm], [-62 mm, 18 mm, 16.6 mm], [-62 mm, 54 mm, 16.6 mm]], thread: "M3", depth: 13 mm)
+  frame roller_seats_l = axis(roller_holes_l, at: beam_l.start)
+  frame clamp_l = place(origin: [-47 mm, 88 mm, 45.76 mm], z: [0, 0, 1])
+  // A screw from above pinches the motor in its pocket.
+  clamp_hole_l = hole(clamp_l, at: [0, 0], thread: "M3", depth: 11.5 mm)
+
+  // I1: 25 mm hole for the slip ring and wires, six M3 holes on an 80 mm circle.
+  swing_bore = hole(deck.end, at: [0, 0], d: 25 mm)
+  swing_bolts = hole(deck.end, at: ring(center: [0, 0], d: 80 mm, count: 6, start: 30 deg), d: 3.4 mm)
+  // The motor wires come forward through the rear wall.
+  sketch wire_plan on xz(-65.5 mm) { holes = circle(d: 8 mm, center: [20 mm, 42 mm]) + circle(d: 8 mm, center: [-20 mm, 42 mm]) }
+  wire_holes = cut(wire_plan, depth: 5 mm)
+
+  // Tie bar under the deck, just behind the slip ring: a cable tie round it holds the six travel and blade wires
+  sketch tie_leg_plan on xy(53.5 mm) { legs = rect(2 mm, 4 mm, center: [5 mm, 18 mm]) + rect(2 mm, 4 mm, center: [-5 mm, 18 mm]) }
+  tie_legs = extrude(tie_leg_plan, 4.7 mm)
+  sketch tie_bar_plan on xy(51 mm) { bar = rect(12 mm, 4 mm, center: [0, 18 mm]) }
+  tie_bar = extrude(tie_bar_plan, 2.5 mm)
+
+  // Blade actuator anchor: two plates hanging from the deck, pin at y -22, z 36, as the blade module drew them
+  // why: the plates run forward only above the motor box, which starts 7 mm in front of the pin
+  sketch anchor_plan on yz(3.2 mm) {
+    web = polygon([[-12.6 mm, 58.5 mm], [-50 mm, 58.5 mm], [-50 mm, 55 mm], [-28.5 mm, 50.5 mm], [-25 mm, 48.5 mm], [-25 mm, 36 mm], [-16.5 mm, 36 mm]])
+    eye = circle(r: 5.5 mm, center: [-22 mm, 36 mm])
+    outline = web + eye
+  }
+  anchor_r = extrude(anchor_plan, 4 mm)
+  anchor_l = mirror(anchor_r, across: yz)
+  // why: the blade actuator passes through the front cross wall here
+  sketch notch_plan on xz(70 mm) { notch = rect(21 mm, 31.5 mm, center: [0, 42.25 mm], corner: 2 mm) }
+  wall_notch = cut(notch_plan, depth: 4 mm)
+  // The anchor pin is tapped into the two plates
+  sketch anchor_pin_plan on yz(7.4 mm) { outline = circle(d: 3 mm, center: [-22 mm, 36 mm]) }
+  anchor_pin_hole = cut(anchor_pin_plan, depth: 14.8 mm)
+
+  frame axle_r = place(origin: [75 mm, 91 mm, zc], z: [1, 0, 0], x: [0, 1, 0])
+  frame motor_r = place(origin: [60 mm, 91 mm, zc], z: [1, 0, 0], x: [0, 1, 0])
+  frame slide_r = place(origin: [54 mm, -91 mm, zc], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_seat_r = place(origin: [54 mm, -58 mm, zc], z: [0, -1, 0], x: [1, 0, 0])
+  frame blade_eye_r = place(origin: [50 mm, -110 mm, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame axle_l = place(origin: [-75 mm, 91 mm, zc], z: [-1, 0, 0], x: [0, 1, 0])
+  frame motor_l = place(origin: [-60 mm, 91 mm, zc], z: [-1, 0, 0], x: [0, 1, 0])
+  frame slide_l = place(origin: [-54 mm, -91 mm, zc], z: [0, -1, 0], x: [-1, 0, 0])
+  frame nut_seat_l = place(origin: [-54 mm, -58 mm, zc], z: [0, -1, 0], x: [1, 0, 0])
+  frame blade_eye_l = place(origin: [-50 mm, -110 mm, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame swing_seat = place(origin: [0, 0, 62 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame blade_pivot = place(origin: [0, -110 mm, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame blade_anchor = place(origin: [0, -22 mm, 36 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame blade_anchor_seat = place(origin: [0, -22 mm, 36 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame i1_seats = axis(swing_bolts, at: deck.start)
+
+  // why: the deck's flat top gives the largest first layer
+  frame print_bed = place(origin: [0, 0, 62 mm], z: [0, 0, 1])
+}

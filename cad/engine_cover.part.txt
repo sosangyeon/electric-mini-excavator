@@ -1,0 +1,37 @@
+partdown 3
+part "엔진 덮개" {
+  material "PETG"
+  color "#e0a526"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+
+  // Drawn in the frame's axes. A lift-off cover over the battery, shaped like the engine hood, with a dummy muffler.
+  sketch plan on xy(25.6 mm) {
+    slab = rect(176 mm, 60 mm, center: [0, 80 mm])
+    tail = circle(r: 130 mm)
+    outline = round(slab & tail, 10 mm)
+  }
+  hood = extrude(plan, 54.4 mm)
+  hood_rim = fillet(edges(hood.end, hood.sides), 6 mm)
+  hollow = shell(open: hood.start, wall: wall)
+
+  // Hole for the dummy muffler's peg
+  // why: the muffler is its own part, so that this cover prints with its flat top on the bed
+  muffler_hole = hole(hood.end, at: [55 mm, 82 mm], d: 5.2 mm)
+  frame muffler_seat = place(origin: [55 mm, 82 mm, 80 mm], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Way through the front wall for the battery's wires
+  sketch notch_plan on xz(-49 mm) { outline = rect(12 mm, 6 mm, center: [-24 mm, 28.6 mm]) }
+  notch = cut(notch_plan, depth: 3 mm)
+  // A screw through each side wall into the frame's blocks
+  // why: two screws, because this cover keeps hands and falls off the battery
+  frame screw_seat_r = place(origin: [88 mm, 64 mm, 31 mm], z: [1, 0, 0], x: [0, 1, 0])
+  screw_hole_r = hole(screw_seat_r, at: [0, 0], d: 3.4 mm, depth: 2 mm)
+  frame screw_seat_l = place(origin: [-88 mm, 64 mm, 31 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  screw_hole_l = hole(screw_seat_l, at: [0, 0], d: 3.4 mm, depth: 2 mm)
+
+  frame print_bed = place(hood.end, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

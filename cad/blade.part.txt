@@ -1,0 +1,62 @@
+partdown 3
+part "블레이드" {
+  material "PETG"
+  color "#e0a526"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+  or made by print(walls: 4, infill: 40), material "ABS"
+
+  param width = 190 mm in 150..200 mm "블레이드 폭"
+  param pivot_pin_d = 3 mm in 2.9..3.2 mm "피벗 핀 구멍 (박음)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+
+  // Drawn in the track frame's axes with the blade resting on the ground (z 0). Front is -Y.
+  // The pivot pins are at y -110, z 16 (M1's lugs, I3).
+
+  // Curved plate: 40 mm tall, 4.5 mm thick, flat underside to print on
+  // why: the curve leans at most 23 deg, so it prints standing on its lower edge with no supports
+  sketch plate_plan on yz(-width / 2) {
+    outline = path([-146.5 mm, 0], arc([-146.5 mm, 40 mm], through: [-142.5 mm, 20 mm]), line([-142 mm, 40 mm]), arc([-142 mm, 0], through: [-138 mm, 20 mm]))
+  }
+  plate = extrude(plate_plan, width)
+
+  // Right arm, on the inside of M1's lug
+  // why: its lower edge is level with the blade's, so the whole part stands flat on the print bed
+  sketch arm_r_plan on yz(41 mm) {
+    web = polygon([[-143 mm, 0], [-107 mm, 0], [-104.5 mm, 16 mm], [-110 mm, 21.5 mm], [-141 mm, 32 mm]], corner: [0, 3 mm, 0, 0, 0])
+    eye = circle(r: 5.5 mm, center: [-110 mm, 16 mm])
+    outline = web + eye
+  }
+  arm_r = extrude(arm_r_plan, 5.7 mm)
+  arm_l = mirror(arm_r, across: yz)
+
+  // Clevis for the actuator's rod eye, on the centreline above the top edge
+  // why: it reaches the eye from the front only, 4.4 mm round it, because the rod's shoulder is 5 mm behind the pin
+  sketch cheek_plan on yz(3.2 mm) {
+    web = polygon([[-142.4 mm, 44.5 mm], [-145.5 mm, 40 mm], [-144.5 mm, 36 mm], [-139.5 mm, 30 mm], [-138 mm, 40.1 mm]])
+    eye = circle(r: 4.4 mm, center: [-138 mm, 44.5 mm])
+    outline = web + eye
+  }
+  cheek_r = extrude(cheek_plan, 4 mm)
+  cheek_l = mirror(cheek_r, across: yz)
+
+  // why: round end corners, so a hand or a fall meets no sharp point
+  sketch corner_plan on xz {
+    outline = rect(width + 20 mm, 70 mm, center: [0, 25 mm]) - rect(width, 40 mm, center: [0, 20 mm], corner: 5 mm) - rect(width - 60 mm, 70 mm, center: [0, 25 mm])
+  }
+  round_corners = cut(corner_plan)
+
+  // The pins are tapped into these holes and turn in the frame's lugs and the rod's eye
+  sketch pivot_plan on yz { outline = circle(d: pivot_pin_d, center: [-110 mm, 16 mm]) }
+  pivot_holes = cut(pivot_plan)
+  sketch lug_pin_plan on yz { outline = circle(d: lug_pin_d, center: [-138 mm, 44.5 mm]) }
+  lug_pin_hole = cut(lug_pin_plan)
+
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame pivot = place(origin: [0, -110 mm, 16 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame lug = place(origin: [0, -138 mm, 44.5 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame pivot_seat_r = place(origin: [47 mm, -110 mm, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_seat_l = place(origin: [-47 mm, -110 mm, 16 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lug_seat = place(origin: [0, -138 mm, 44.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame edge = place(origin: [0, -146.5 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

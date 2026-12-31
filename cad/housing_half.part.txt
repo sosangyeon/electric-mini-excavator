@@ -1,0 +1,75 @@
+partdown 3
+part "하우징 반쪽" {
+  material "PETG"
+  color "#e0a526"
+  made by print
+  or made by print, material "PLA"
+
+  param stroke = 40 mm in 20..40 mm "스트로크"
+  param bore_d = 10.4 mm in 10.2..11 mm "로드 구멍 지름"
+  param barrel_d = 16 mm in 15..18 mm "배럴 바깥지름"
+  param pin_d = 3.2 mm in 3..3.5 mm "핀 구멍 지름"
+  // rough: N20 body taken as 10 x 12 x 26 mm; the pocket adds 0.4 mm all round
+  let pocket_x0 = 9 mm
+  let pocket_x1 = 35.4 mm
+  let wall_x1 = 41.4 mm
+  let front_x = 94 mm
+  let groove_end = 52.2 mm + stroke + 0.6 mm
+
+  // Rear eye: half of the 6 mm tongue for the 3 mm pin
+  sketch tongue_plan on xz {
+    eye = circle(r: 5 mm)
+    neck = rect(9 mm, 10 mm, center: [4.5 mm, 0])
+    outline = eye + neck
+  }
+  tongue = extrude(tongue_plan, 3 mm, down: true)
+
+  // Box around the motor, 14 x 16 mm when both halves meet
+  sketch block_plan on xz { outline = rect(34.4 mm, 16 mm, center: [24.2 mm, 0], corner: 2 mm) }
+  block = extrude(block_plan, 7 mm, down: true)
+
+  // Half of the round barrel that guides the rod
+  sketch barrel_plan on yz(41 mm) { outline = path([0, -barrel_d / 2], arc([0, barrel_d / 2], through: [barrel_d / 2, 0])) }
+  barrel = extrude(barrel_plan, front_x - 41 mm)
+
+  // Seat for the ring that clamps the two halves at the front
+  sketch seat_plan on yz(94 mm) { outline = circle(d: 40 mm) - circle(d: 15 mm) }
+  ring_seat = cut(seat_plan, depth: 6 mm)
+
+  // Pocket that holds the motor both ways along the axis
+  sketch pocket_plan on xz { outline = rect(pocket_x1 - pocket_x0, 12.4 mm, center: [(pocket_x0 + pocket_x1) / 2, 0]) }
+  pocket = cut(pocket_plan, depth: 5.2 mm)
+
+  // Channel for the M4 screw through the wall in front of the motor
+  shaft_way = cut(along: [[pocket_x1 - 1 mm, 0, 0], [wall_x1 + 1 mm, 0, 0]], d: 5 mm)
+  // Bore the rod slides in
+  bore = cut(along: [[wall_x1, 0, 0], [front_x + 1 mm, 0, 0]], d: bore_d)
+
+  // why: the grooves stop the rod from spinning, and their front end is the end stop
+  sketch groove_plan on xz {
+    upper = rect(groove_end - wall_x1, 1.8 mm, center: [(groove_end + wall_x1) / 2, 5.4 mm])
+    lower = rect(groove_end - wall_x1, 1.8 mm, center: [(groove_end + wall_x1) / 2, -5.4 mm])
+  }
+  grooves = cut(groove_plan, depth: 1.25 mm)
+
+  // Way out for the two motor wires, at the back of the pocket
+  sketch wire_plan on xz {
+    up = rect(3 mm, 3 mm, center: [10.5 mm, 7 mm])
+    down = rect(3 mm, 3 mm, center: [10.5 mm, -7 mm])
+  }
+  wire_exit = cut(wire_plan, depth: 1.2 mm)
+
+  sketch pin_plan on xz { outline = circle(d: pin_d) }
+  pin_hole = cut(pin_plan)
+
+  // One M2 screw goes in here, and the other half's screw bites into the pilot
+  screw_hole = hole(block.end, at: [[38.4 mm, 7 mm, 5.5 mm]], d: 2.2 mm, counterbore_d: 4.2 mm, counterbore_depth: 2 mm)
+  pilot = hole(block.end, at: [[38.4 mm, 7 mm, -5.5 mm]], d: 1.7 mm)
+
+  // why: printed with the flat split face on the bed, so the pin hole stands upright
+  frame print_bed = place(block.start, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame split = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame slide = place(origin: [41.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_seat = place(origin: [38.4 mm, 5 mm, 5.5 mm], z: [0, 1, 0], x: [1, 0, 0])
+}

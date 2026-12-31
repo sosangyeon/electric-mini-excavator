@@ -1,0 +1,13 @@
+partdown 3
+part "Motor output shaft" {
+  material "304 stainless"
+  color "#c8ccd0"
+  bought
+  designation ""
+
+  // rough: 9 mm long with a flat 2.5 mm across is assumed.
+  sketch shaft_plan on yz { d_shaft = circle(d: 3 mm) & rect(4 mm, 2.5 mm, center: [0, -0.25 mm]) }
+  shaft = extrude(shaft_plan, 9 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

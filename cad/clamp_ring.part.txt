@@ -1,0 +1,30 @@
+partdown 3
+part "Clamp ring" {
+  material "PLA"
+  color "#6f7782"
+  made by print(walls: 4, infill: 40)
+  or made by print, material "PETG"
+
+  param outer_r = 45 mm in 42..50 mm "Outer radius"
+  param inner_r = 37 mm in 31..39 mm "Inner radius"
+  param thick = 3.9 mm in 3..5 mm "Thickness"
+  param ball_d = 4 mm in 3..5 mm "Ball diameter"
+  param ball_gap = 0.1 mm in 0..0.3 mm "Clearance around each ball"
+
+  let race_r = inner_r - 0.5 mm
+  let reach = (ball_d / 2 + ball_gap) * sqrt(2)
+  let half_v = race_r + reach - inner_r
+
+  // The lower flank of the outer ball race. Its top face is the seam with the upper ring, at the ball circle's height.
+  sketch ring_section on xz {
+    section = polygon([[inner_r, -thick], [outer_r, -thick], [outer_r, 0], [race_r + reach, 0], [inner_r, -half_v]])
+  }
+  ring = revolve(ring_section, axis: y)
+  // Threads for the six screws that come down through the upper ring.
+  screw_threads = hole(ring.top, at: ring(center: [0, 0], d: 84 mm, count: 6, start: 30 deg), thread: "M3")
+
+  frame seam = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // why: flat underside on the bed, with the race flank up
+  frame print_bed = place(origin: [0, 0, -3.9 mm], z: [0, 0, -1])
+}

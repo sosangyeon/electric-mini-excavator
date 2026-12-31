@@ -1,0 +1,61 @@
+partdown 3
+part "암" {
+  material "PETG"
+  color "#e0a526"
+  made by print
+  or made by print, material "PLA"
+  or made by print, material "ABS"
+
+  param thick = 13.2 mm in 12.8..13.4 mm "암 두께"
+  param pivot_d = 4.3 mm in 4.1..4.6 mm "붐 핀, 버킷 핀 구멍 (헐거움)"
+  param link_pin_d = 3.3 mm in 3.1..3.6 mm "가이드 링크 핀 구멍 (헐거움)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+
+  // Drawn with the boom pin at the origin and the bucket pin 145 mm in front, toward -Y. +Z is the outer side
+  // why: 145 mm and not 130, so that the bucket actuator fits with its full 40 mm stroke
+  sketch body_plan on yz {
+    beam = polygon([[0, -10.5 mm], [-145 mm, -8 mm], [-145 mm, 8 mm], [0, 10.5 mm]])
+    root = circle(r: 10.5 mm, center: [0, 0])
+    tip = circle(r: 8 mm, center: [-145 mm, 0])
+    link_boss = circle(r: 5.5 mm, center: [-115 mm, 4 mm])
+    hump = polygon([[13 mm, 3 mm], [-5.5 mm, 10.2 mm], [-7.6 mm, 22.3 mm], [-0.3 mm, 29.6 mm], [12 mm, 31 mm], [17 mm, 24 mm]])
+    motor_eye = circle(r: 5.2 mm, center: [-4 mm, 26 mm])
+    // why: the horn reaches the tail pin from the front, because the rod's 10 mm shoulder sweeps the other side
+    horn = slot(from: [8 mm, 24 mm], to: [26.4051 mm, 11.9904 mm], width: 16 mm, end_width: 8.4 mm)
+    outline = beam + root + tip + link_boss + hump + motor_eye + horn
+  }
+  body = extrude(body_plan, thick, both: true)
+
+  // Wider boss that spaces the guide links out past the actuator's 19 mm ring
+  sketch boss_plan on yz { outline = circle(r: 5.5 mm, center: [-115 mm, 4 mm]) }
+  link_boss = extrude(boss_plan, 19.2 mm, both: true)
+
+  // Slots for the actuators' 6 mm tongues
+  sketch tongue_plan on yz {
+    tail_eye = circle(r: 5.8 mm, center: [26.4051 mm, 11.9904 mm])
+    // why: the rod's neck is 10 mm wide, and swings 86 degrees in this slot
+    tail_way = polygon([[26.4051 mm, 11.9904 mm], [29.7016 mm, 19.0596 mm], [31.0614 mm, 18.2481 mm], [32.2293 mm, 17.1787 mm], [33.1572 mm, 15.8955 mm], [33.8067 mm, 14.4513 mm], [34.1512 mm, 12.9057 mm], [34.1765 mm, 11.3223 mm], [33.8814 mm, 9.7665 mm], [33.2782 mm, 8.3024 mm], [32.3917 mm, 6.9902 mm], [31.2584 mm, 5.8842 mm], [29.9252 mm, 5.0298 mm], [28.4468 mm, 4.4623 mm], [26.8843 mm, 4.2051 mm], [25.302 mm, 4.2688 mm], [23.7652 mm, 4.6507 mm], [22.3372 mm, 5.3351 mm], [21.0769 mm, 6.2939 mm], [20.0362 mm, 7.4874 mm], [19.258 mm, 8.8666 mm], [18.7744 mm, 10.3744 mm], [18.6052 mm, 11.9489 mm], [18.7576 mm, 13.5251 mm], [19.2252 mm, 15.0381 mm]])
+    motor_end = circle(r: 5.8 mm, center: [-4 mm, 26 mm])
+    motor_neck = polygon([[-2.8189 mm, 32.4695 mm], [-14.8142 mm, 32.8046 mm], [-15.1772 mm, 19.8097 mm], [-3.1819 mm, 19.4746 mm]])
+  }
+  tongue_slots = cut(tongue_plan, depth: 6.4 mm, both: true)
+
+  sketch hole_plan on yz {
+    boom_hole = circle(d: pivot_d, center: [0, 0])
+    bucket_hole = circle(d: pivot_d, center: [-145 mm, 0])
+    link_hole = circle(d: link_pin_d, center: [-115 mm, 4 mm])
+    tail_hole = circle(d: lug_pin_d, center: [26.4051 mm, 11.9904 mm])
+    motor_hole = circle(d: lug_pin_d, center: [-4 mm, 26 mm])
+  }
+  pin_holes = cut(hole_plan)
+
+  // why: lying on its side, the pin holes stand upright and the layers run along the arm
+  frame print_bed = place(body.start, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -0.6691, 0.7431])
+  frame tail_pin = place(origin: [0, 26.4051 mm, 11.9904 mm], z: [1, 0, 0], x: [0, -0.8963, 0.4434])
+  frame motor_pin = place(origin: [0, -4 mm, 26 mm], z: [1, 0, 0], x: [0, -0.996, 0.0897])
+  frame link_pin = place(origin: [0, -115 mm, 4 mm], z: [1, 0, 0], x: [0, -1, 0])
+  frame tip = place(origin: [0, -145 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame tail_seat = place(origin: [0, 26.4051 mm, 11.9904 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [0, -4 mm, 26 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

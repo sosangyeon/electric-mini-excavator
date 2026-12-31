@@ -1,0 +1,103 @@
+partdown 3
+part "스윙 포스트" {
+  material "PETG"
+  color "#e0a526"
+  // why: 4 walls and 40% infill, because every boom and swing load passes through this part
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PLA"
+  or made by print(walls: 4, infill: 40), material "ABS"
+
+  param foot_gap = 20 mm in 19.8..22 mm "붐 발 지지 폭 (I5)"
+  param foot_pin_d = 4 mm in 3.9..4.2 mm "붐 발 핀 구멍 (I5, 박음)"
+  param cyl_pin_d = 3 mm in 2.9..3.2 mm "붐 액추에이터 아래 핀 구멍 (박음)"
+  param pivot_d = 5.3 mm in 5.1..5.6 mm "스윙 핀 구멍 (I4, 헐거움)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "스윙 액추에이터 핀 구멍 (박음)"
+  param cheek = 6 mm in 4..8 mm "볼 두께"
+
+  // Drawn with the swing pin on the z axis and the boom foot pin at z 0. The boom points toward -Y
+  // why: the foot pin is 26 mm in front of the swing pin, so the boom's 9.5 mm eye clears the knuckle
+  // why: the actuator pin is 7.12 mm in front of and 40.38 mm below the foot pin, as on the M6 test stand
+
+  // Two cheeks that hold the boom foot pin, 20 mm apart, shaped as on the M6 test stand
+  sketch cheek_plan on yz(foot_gap / 2) {
+    wall = polygon([[-4 mm, -47 mm], [-36.17 mm, -47 mm], [-34.5 mm, -4 mm], [-4 mm, -4 mm]])
+    eye = circle(r: 9.5 mm, center: [-26 mm, 0])
+    pin_boss = circle(r: 6 mm, center: [-33.1196 mm, -40.3771 mm])
+    outline = wall + eye + pin_boss
+  }
+  cheek_right = extrude(cheek_plan, cheek)
+  sketch cheek_plan_left on yz(-foot_gap / 2 - cheek) {
+    wall = polygon([[-4 mm, -47 mm], [-36.17 mm, -47 mm], [-34.5 mm, -4 mm], [-4 mm, -4 mm]])
+    eye = circle(r: 9.5 mm, center: [-26 mm, 0])
+    pin_boss = circle(r: 6 mm, center: [-33.1196 mm, -40.3771 mm])
+    outline = wall + eye + pin_boss
+  }
+  cheek_left = extrude(cheek_plan_left, cheek)
+
+  // Back wall that ties the cheeks together
+  // why: it starts 1 mm above the bracket's lower ear, which turns under it, so only the knuckle rests on the ear
+  sketch web_plan on yz(-foot_gap / 2 - cheek) { outline = polygon([[-4 mm, -37 mm], [-10 mm, -37 mm], [-10 mm, -4 mm], [-4 mm, -4 mm]]) }
+  web = extrude(web_plan, foot_gap + 2 * cheek)
+
+  // Knuckle that turns on the swing pin, between the bracket's ears (I4: 40 mm apart)
+  sketch knuckle_plan on xy(-37.8 mm) {
+    barrel = circle(r: 6.5 mm)
+    neck = rect(13 mm, 7 mm, center: [0, -3.5 mm])
+    outline = barrel + neck
+  }
+  knuckle = extrude(knuckle_plan, 39.6 mm)
+
+  // why: these lugs reach the boom actuator's eye from below and behind, because its motor box starts 7 mm in front of the pin
+  sketch lug_plan on yz(3.2 mm) {
+    column = polygon([[-27.9196 mm, -40.3771 mm], [-36.6196 mm, -44.1771 mm], [-30 mm, -47 mm], [-12 mm, -47 mm], [-12 mm, -40.3771 mm]])
+    eye = circle(r: 5.2 mm, center: [-33.1196 mm, -40.3771 mm])
+    outline = column + eye
+  }
+  lug_right = extrude(lug_plan, foot_gap / 2 - 3.2 mm)
+  sketch lug_plan_left on yz(-foot_gap / 2) {
+    column = polygon([[-27.9196 mm, -40.3771 mm], [-36.6196 mm, -44.1771 mm], [-30 mm, -47 mm], [-12 mm, -47 mm], [-12 mm, -40.3771 mm]])
+    eye = circle(r: 5.2 mm, center: [-33.1196 mm, -40.3771 mm])
+    outline = column + eye
+  }
+  lug_left = extrude(lug_plan_left, foot_gap / 2 - 3.2 mm)
+
+  // Fork for the swing actuator's rod: two plates, 20 mm to the right of the swing pin
+  // why: the plates lie in front of the pin, because the rod turns 50 degrees each way behind it
+  // why: the eye is under 5 mm in radius, because the rod's 10 mm shoulder stands 5 mm from the pin
+  sketch swing_lug_low on xy(-25.2 mm) {
+    eye = circle(r: 4.4 mm, center: [20 mm, 0])
+    bridge = polygon([[16.3 mm, -1 mm], [23.8 mm, -2.2 mm], [18 mm, -16 mm], [10 mm, -16 mm], [10 mm, -1 mm]])
+    outline = eye + bridge
+  }
+  swing_plate_low = extrude(swing_lug_low, 4 mm)
+  sketch swing_lug_high on xy(-14.8 mm) {
+    eye = circle(r: 4.4 mm, center: [20 mm, 0])
+    bridge = polygon([[16.3 mm, -1 mm], [23.8 mm, -2.2 mm], [18 mm, -16 mm], [10 mm, -16 mm], [10 mm, -1 mm]])
+    outline = eye + bridge
+  }
+  swing_plate_high = extrude(swing_lug_high, 4 mm)
+  // Room for the rod's 6 mm tongue between the plates, also where it passes the cheek's corner
+  sketch tongue_plan on xy(-14.8 mm) { outline = circle(r: 6 mm, center: [20 mm, 0]) }
+  tongue_slot = cut(tongue_plan, depth: 6.4 mm)
+
+  // The pins are tapped into these holes
+  sketch foot_hole_plan on yz { outline = circle(d: foot_pin_d, center: [-26 mm, 0]) }
+  foot_hole = cut(foot_hole_plan)
+  sketch cyl_hole_plan on yz { outline = circle(d: cyl_pin_d, center: [-33.1196 mm, -40.3771 mm]) }
+  cyl_hole = cut(cyl_hole_plan)
+  sketch swing_pin_plan on xy(-10 mm) { outline = circle(d: lug_pin_d, center: [20 mm, 0]) }
+  swing_pin_hole = cut(swing_pin_plan, depth: 16 mm)
+  // The swing pin turns in this hole
+  sketch pivot_plan on xy { outline = circle(d: pivot_d) }
+  pivot_hole = cut(pivot_plan)
+
+  // why: printed standing, so the fork plates lie flat in the layers and the pull of the swing actuator runs along them
+  frame print_bed = place(cheek_right.bottom, at: [0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lug = place(origin: [20 mm, 0, -18 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame lug_seat = place(origin: [20 mm, 0, -18 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame foot = place(origin: [0, -26 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame cyl = place(origin: [0, -33.1196 mm, -40.3771 mm], z: [1, 0, 0], x: [0, -0.9933, 0.1153])
+  frame foot_seat = place(origin: [0, -26 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame cyl_seat = place(origin: [0, -33.1196 mm, -40.3771 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "N20 gearmotor" {
+  color "#b9bcc2"
+  mass 10 g
+  bought
+  designation "N20 micro metal gearmotor 6 V 298:1"
+  let torque_limit = 0.2 Nm
+  let speed_limit = 438 deg/s
+  // rough: body assumed 10 x 12 x 26 mm, gearbox at the bottom; its real length and shaft are not confirmed.
+  sketch plan on xy { body = rect(10 mm, 12 mm) }
+  body = extrude(plan, 26 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

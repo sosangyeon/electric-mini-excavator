@@ -1,0 +1,12 @@
+partdown 3
+part "M4 너트" {
+  material "360 brass"
+  color "#c9a227"
+  bought
+  designation "M4 hex nut, brass"
+
+  sketch hex_plan on yz(44.5 mm) { outline = ngon(6, across: 7 mm) - circle(d: 4.05 mm) }
+  hex = extrude(hex_plan, 3.2 mm)
+
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

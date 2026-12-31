@@ -1,0 +1,36 @@
+partdown 3
+part "가이드 링크" {
+  material "PETG"
+  color "#5b6470"
+  made by print
+  or made by print, material "PLA"
+  or made by laser, material "6061-T6"
+
+  param length = 33 mm in 30..36 mm "핀 사이 거리"
+  param plate_t = 3 mm in 2.5..4 mm "판 두께"
+  param arm_pin_d = 3 mm in 2.9..3.2 mm "암 쪽 핀 구멍 (박음)"
+  param rod_pin_d = 3.3 mm in 3.1..3.6 mm "로드 쪽 핀 구멍 (헐거움)"
+
+  // Drawn as the right-hand plate: the arm pin is on the X axis, the plate 9.8 mm out from the middle
+  // why: 9.8 mm out, so the plate passes outside the actuator's 19 mm ring
+  sketch plate_plan on yz(9.8 mm) { outline = slot(from: [0, 0], to: [-length, 0], width: 10 mm) }
+  plate = extrude(plate_plan, plate_t)
+
+  // why: the boss keeps the rod's tongue in the middle; it is under 5 mm in radius to clear the rod's shoulder
+  sketch boss_plan on yz(3.3 mm) { outline = circle(r: 4.4 mm, center: [-length, 0]) }
+  spacer = extrude(boss_plan, 6.5 mm)
+
+  sketch arm_hole_plan on yz { outline = circle(d: arm_pin_d) }
+  arm_hole = cut(arm_hole_plan)
+  sketch rod_hole_plan on yz { outline = circle(d: rod_pin_d, center: [-length, 0]) }
+  rod_hole = cut(rod_hole_plan)
+
+  frame print_bed = place(plate.end, at: [0, 0])
+  frame arm_pin = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0.3455, -0.9384])
+  frame rod_pin = place(origin: [0, -33 mm, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame rod_eye = place(origin: [0, -33 mm, 0], z: [1, 0, 0], x: [0, 0.26, -0.9656])
+  // The second plate is this one turned half a turn about the line through its pins
+  frame axis = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, -1, 0])
+  frame flip = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame arm_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

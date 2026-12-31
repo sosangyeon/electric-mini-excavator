@@ -1,0 +1,16 @@
+partdown 3
+part "M3 cap screw" {
+  material "304 stainless"
+  color "#8a8f98"
+  bought
+  designation "ISO 4762 M3 x {length:mm}"
+
+  param length = 10 mm in 6..40 mm "Length"
+
+  sketch shank_plan on xy { shank = circle(d: 3 mm) }
+  shank = extrude(shank_plan, length, down: true)
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

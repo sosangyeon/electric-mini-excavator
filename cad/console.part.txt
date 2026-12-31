@@ -1,0 +1,30 @@
+partdown 3
+part "우측 덮개 (작동유 탱크)" {
+  material "PETG"
+  color "#e0a526"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PLA"
+
+  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+
+  // Drawn in the frame's axes. A lift-off cover over the slewing motor and the swing actuator, with a hydraulic-tank shape on the right.
+  sketch low_plan on xy(25.6 mm) { outline = rect(92 mm, 102 mm, center: [42 mm, -5 mm], corner: 5 mm) + rect(54 mm, 122 mm, center: [61 mm, -15 mm], corner: 5 mm) }
+  hump = extrude(low_plan, 36.4 mm)
+  sketch high_plan on xy(61 mm) { outline = rect(54 mm, 122 mm, center: [61 mm, -15 mm], corner: 5 mm) }
+  tank = extrude(high_plan, 17 mm)
+  tank_rim = fillet(edges(tank.end, tank.sides), 4 mm)
+  hollow = shell(open: hump.start, wall: wall)
+
+  // why: the front of the low part is open, because the swing actuator's barrel passes through and swings a few degrees
+  sketch mouth_plan on xz(56 mm) { outline = rect(31 mm, 34 mm, center: [17.5 mm, 42 mm]) }
+  mouth = cut(mouth_plan, depth: 3 mm)
+  // Way through the inner wall for the motors' and slip ring's wires
+  sketch notch_plan on yz(-2 mm) { outline = rect(12 mm, 6 mm, center: [6 mm, 28.6 mm]) }
+  notch = cut(notch_plan, depth: 3 mm)
+  // One screw through the right wall into the frame's block
+  frame screw_seat = place(origin: [88 mm, -6 mm, 31 mm], z: [1, 0, 0], x: [0, 1, 0])
+  screw_hole = hole(screw_seat, at: [0, 0], d: 3.4 mm, depth: 2 mm)
+
+  frame print_bed = place(tank.end, at: [0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
