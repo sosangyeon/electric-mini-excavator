@@ -1,21 +1,46 @@
 <div align="center">
 
-# Electric Mini Excavator
+<h1>Electric Mini Excavator</h1>
 
-**유압 대신 전기 모터와 리드스크류로 움직이는 3D 프린트 미니 굴착기**
+<p><b>유압 대신 전기 모터와 리드스크류로 움직이는 3D 프린트 미니 굴착기</b><br>
+<sub>A 3D-printed mini excavator that swaps hydraulics for N20 motors and lead screws</sub></p>
 
-![status](https://img.shields.io/badge/status-design%20stage%20%C2%B7%20not%20built-orange)
-![printer](https://img.shields.io/badge/printer-Bambu%20Lab%20P1S-00ae42)
-![mcu](https://img.shields.io/badge/MCU-ESP32-blue)
-![motors](https://img.shields.io/badge/motors-8%20%C3%97%20N20-lightgrey)
-![license](https://img.shields.io/badge/license-MIT-black)
+<p>
+<a href="#구조">구조</a> &nbsp;•&nbsp;
+<a href="#출력">출력</a> &nbsp;•&nbsp;
+<a href="#전장">전장</a> &nbsp;•&nbsp;
+<a href="#펌웨어">펌웨어</a> &nbsp;•&nbsp;
+<a href="docs/ASSEMBLY.md">조립 순서</a> &nbsp;•&nbsp;
+<a href="docs/DESIGN.md">설계 문서</a>
+</p>
 
-<img src="docs/images/hero.png" width="760" alt="전동 미니 굴착기 전체 모습">
+<p>
+<img src="https://img.shields.io/badge/status-design%20stage%20%C2%B7%20not%20built-e8590c?style=flat-square" alt="status">
+<img src="https://img.shields.io/badge/printer-Bambu%20Lab%20P1S-00ae42?style=flat-square" alt="printer">
+<img src="https://img.shields.io/badge/MCU-ESP32-1c7ed6?style=flat-square" alt="mcu">
+<img src="https://img.shields.io/badge/actuators-8%20%C3%97%20N20-495057?style=flat-square" alt="actuators">
+<img src="https://img.shields.io/badge/license-MIT-212529?style=flat-square" alt="license">
+</p>
+
+<img src="docs/images/demo.gif" width="720" alt="굴착 동작 한 사이클 (3D 모델 렌더링)">
+
+<p><sub>굴착 한 사이클. 3D 모델의 관절 자세를 바꿔 가며 그린 그림이고, 실제 속도는 이보다 훨씬 느립니다.</sub></p>
+
+<table>
+<tr>
+<td align="center"><b>8</b><br><sub>구동 축</sub></td>
+<td align="center"><b>424 mm</b><br><sub>최대 도달</sub></td>
+<td align="center"><b>약 1.6 kg</b><br><sub>질량 (모델 값)</sub></td>
+<td align="center"><b>100 g</b><br><sub>설계 버킷 하중</sub></td>
+<td align="center"><b>6</b><br><sub>출력 플레이트</sub></td>
+<td align="center"><b>0</b><br><sub>유압 부품</sub></td>
+</tr>
+</table>
 
 </div>
 
 > [!WARNING]
-> **이 저장소는 설계 단계의 자료입니다. 아직 출력하거나 조립해서 검증하지 않았습니다.**
+> **설계 단계의 자료입니다. 아직 출력하거나 조립해서 검증하지 않았습니다.**
 > 아래의 "통과"는 모두 3D 모델과 계산에서 나온 추정값입니다. 만들기 전에 자격 있는 사람이 설계를 검토해야 합니다.
 
 ## 개요
@@ -48,22 +73,27 @@
 
 ## 구조
 
+<div align="center">
+<img src="docs/images/section.png" width="820" alt="중앙 단면">
+<p><sub>중앙 단면. 실린더 모양 하우징 안에 스크류 액추에이터가 들어 있고, 차체 아래에 선회 베어링과 슬립링이 있습니다.</sub></p>
+</div>
+
 <table>
 <tr>
-<td width="50%"><img src="docs/images/section.png" alt="중앙 단면"></td>
 <td width="50%"><img src="docs/images/inside.png" alt="덮개를 벗긴 내부"></td>
+<td width="50%"><img src="docs/images/reach.png" alt="최대로 뻗은 자세"></td>
 </tr>
 <tr>
-<td align="center">중앙 단면: 실린더 모양 하우징 안의 스크류 액추에이터</td>
-<td align="center">덮개를 벗긴 모습: 보드, 드라이버, 스윙 액추에이터</td>
+<td align="center"><sub>덮개를 벗긴 모습: ESP32, 드라이버 4개, 스윙 액추에이터</sub></td>
+<td align="center"><sub>최대로 뻗은 자세</sub></td>
 </tr>
 <tr>
-<td><img src="docs/images/reach.png" alt="최대로 뻗은 자세"></td>
+<td><img src="docs/images/hero.png" alt="전체 모습"></td>
 <td><img src="docs/images/views.png" alt="정면, 윗면, 측면, 아랫면"></td>
 </tr>
 <tr>
-<td align="center">최대로 뻗은 자세</td>
-<td align="center">정면, 윗면, 측면, 아랫면</td>
+<td align="center"><sub>전체 모습</sub></td>
+<td align="center"><sub>정면, 윗면, 측면, 아랫면</sub></td>
 </tr>
 </table>
 
@@ -108,6 +138,10 @@ STL은 같은 배치이지만 출력 설정과 서포트 지정이 들어 있지
 
 ## 구매 부품
 
+<details>
+<summary>부품 목록 펼치기</summary>
+
+
 | 부품 | 수량 | 용도 |
 |---|---|---|
 | 스크류 일체형 N20 모터, 6 V 100:1, M4 × 55 | 5 | 직선 액추에이터 |
@@ -125,9 +159,11 @@ STL은 같은 배치이지만 출력 설정과 서포트 지정이 들어 있지
 
 배터리 홀더, ESP32, 드라이버, 강압 모듈의 치수는 구매 전에 넣은 가정값입니다. 실제 부품이 다르면 수납 자리를 고쳐야 합니다.
 
+</details>
+
 ## 전장
 
-<img src="docs/images/wiring.png" width="760" alt="배선 회로도">
+<div align="center"><img src="docs/images/wiring.png" width="820" alt="배선 회로도"></div>
 
 | 모터 | 드라이버 | IN1 | IN2 | 슬립링 |
 |---|---|---|---|---|
@@ -153,6 +189,7 @@ STL은 같은 배치이지만 출력 설정과 서포트 지정이 들어 있지
 - 올리기 전에 `AP_PASS`를 8자 이상의 비밀번호로 바꿔야 합니다.
 
 ## 검증 상태
+
 
 | 항목 | 방법 | 결과 |
 |---|---|---|
