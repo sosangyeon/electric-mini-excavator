@@ -2,18 +2,13 @@
 
 <img src="docs/images/banner.png" width="100%" alt="Electric Mini Excavator">
 
-<h1>Electric Mini Excavator</h1>
-
-<p><b>유압 대신 전기 모터와 리드스크류로 움직이는 3D 프린트 미니 굴착기</b><br>
-<sub>A 3D-printed mini excavator that swaps hydraulics for N20 motors and lead screws</sub></p>
-
 <p>
-<a href="#구조">구조</a> &nbsp;•&nbsp;
-<a href="#출력">출력</a> &nbsp;•&nbsp;
-<a href="#전장">전장</a> &nbsp;•&nbsp;
-<a href="#펌웨어">펌웨어</a> &nbsp;•&nbsp;
-<a href="docs/ASSEMBLY.md">조립 순서</a> &nbsp;•&nbsp;
-<a href="docs/DESIGN.md">설계 문서</a>
+<a href="#structure">Structure</a> &nbsp;•&nbsp;
+<a href="#printing">Printing</a> &nbsp;•&nbsp;
+<a href="#electronics">Electronics</a> &nbsp;•&nbsp;
+<a href="#firmware">Firmware</a> &nbsp;•&nbsp;
+<a href="docs/ASSEMBLY.md">Assembly steps</a> &nbsp;•&nbsp;
+<a href="docs/DESIGN.md">Design notes</a>
 </p>
 
 <p>
@@ -24,210 +19,210 @@
 <img src="https://img.shields.io/badge/license-MIT-212529?style=flat-square" alt="license">
 </p>
 
-<img src="docs/images/demo.gif" width="720" alt="굴착 동작 한 사이클 (Try it 시뮬레이션 화면)">
+<img src="docs/images/demo.gif" width="720" alt="One dig cycle (Try it simulation view)">
 
-<p><sub>굴착 한 사이클. Claude 3D Builds의 Try it 시뮬레이션 화면이고 실물 영상이 아닙니다. 실제 속도는 이보다 훨씬 느립니다.</sub></p>
+<p><sub>One dig cycle. This is the Try it simulation view in Claude 3D Builds, not footage of a real machine. The real actuators are much slower than this.</sub></p>
 
 <table>
 <tr>
-<td align="center"><b>8</b><br><sub>구동 축</sub></td>
-<td align="center"><b>424 mm</b><br><sub>최대 도달</sub></td>
-<td align="center"><b>약 1.6 kg</b><br><sub>질량 (모델 값)</sub></td>
-<td align="center"><b>100 g</b><br><sub>설계 버킷 하중</sub></td>
-<td align="center"><b>6</b><br><sub>출력 플레이트</sub></td>
-<td align="center"><b>0</b><br><sub>유압 부품</sub></td>
+<td align="center"><b>8</b><br><sub>driven axes</sub></td>
+<td align="center"><b>424 mm</b><br><sub>max reach</sub></td>
+<td align="center"><b>~1.6 kg</b><br><sub>mass (model value)</sub></td>
+<td align="center"><b>100 g</b><br><sub>design bucket load</sub></td>
+<td align="center"><b>6</b><br><sub>print plates</sub></td>
+<td align="center"><b>0</b><br><sub>hydraulic parts</sub></td>
 </tr>
 </table>
 
 </div>
 
 > [!WARNING]
-> **설계 단계의 자료입니다. 아직 출력하거나 조립해서 검증하지 않았습니다.**
-> 아래의 "통과"는 모두 3D 모델과 계산에서 나온 추정값입니다. 만들기 전에 자격 있는 사람이 설계를 검토해야 합니다.
+> **This is design-stage material. Nothing here has been printed or assembled to verify it.**
+> Every "pass" below is an estimate from the 3D model and from calculation. Have a qualified person review the design before you build it.
 
-## 개요
+## Overview
 
-실제 미니 굴착기의 관절 구조(선회, 붐 스윙, 붐, 암, 버킷 링크, 블레이드, 좌우 주행)를 그대로 두고, 유압 계통 전체를 전기 구동으로 바꾼 미니어처입니다.
+A miniature that keeps the joint layout of a real mini excavator (slew, boom swing, boom, arm, bucket linkage, blade, left and right travel) and replaces the whole hydraulic system with electric drives.
 
-| 실제 굴착기 | 이 설계 |
+| Real excavator | This design |
 |---|---|
-| 엔진, 펌프, 탱크, 호스 | 2셀 배터리, 모터 드라이버 4개 (외형은 빈 커버) |
-| 유압 실린더 5개 | N20 스크류 모터 + M4 너트 직선 액추에이터 5개 |
-| 컨트롤 밸브, 조이스틱 | ESP32 + 스마트폰 브라우저 |
-| 선회 모터, 링기어 | N20 모터 + 12잇수 피니언 + 96잇수 링기어 |
-| 스위블 조인트 | 6선 슬립링 |
-| 주행 모터, 감속 허브 | N20 기어드 모터 직결 2개 |
+| Engine, pump, tanks, hoses | 2-cell battery, 4 motor drivers (the engine parts are empty covers) |
+| 5 hydraulic cylinders | 5 linear actuators: N20 lead-screw motor + M4 nut |
+| Control valve, joysticks | ESP32 + smartphone browser |
+| Slew motor, ring gear | N20 motor + 12-tooth pinion + 96-tooth ring gear |
+| Swivel joint | 6-wire slip ring |
+| Travel motors, reduction hubs | 2 direct-drive N20 gearmotors |
 
-## 사양
+## Specifications
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 차체 크기 (작업장치 제외) | 266 × 190 × 295 mm |
-| 접은 크기 | 490 × 190 × 325 mm |
-| 최대 도달 (붐 하단 핀 기준) | 앞 424 mm |
-| 질량 (모델 값) | 약 1.6 kg |
-| 구동 축 | 8개 (주행 2, 선회, 붐 스윙, 붐, 암, 버킷, 블레이드) |
-| 설계 버킷 하중 | 100 g |
-| 액추에이터 스트로크 | 붐 40, 암 30, 버킷 30, 붐 스윙 30, 블레이드 20 mm |
-| 액추에이터 속도 | 약 1.75 mm/s (무부하, 판매처 자료) |
-| 출력 | 6 플레이트, PETG 약 1,151 g + PLA 약 104 g (서포트 제외) |
-| 프린터 | Bambu Lab P1S (256 × 256 × 256 mm) |
+| Body size (without the digging arm) | 266 × 190 × 295 mm |
+| Folded size | 490 × 190 × 325 mm |
+| Max reach (from the boom foot pin) | 424 mm forward |
+| Mass (model value) | about 1.6 kg |
+| Driven axes | 8 (travel × 2, slew, boom swing, boom, arm, bucket, blade) |
+| Design bucket load | 100 g |
+| Actuator stroke | boom 40, arm 30, bucket 30, boom swing 30, blade 20 mm |
+| Actuator speed | about 1.75 mm/s (no load, vendor data) |
+| Printing | 6 plates, about 1,151 g PETG + about 104 g PLA (supports excluded) |
+| Printer | Bambu Lab P1S (256 × 256 × 256 mm) |
 
-## 구조
+## Structure
 
 <div align="center">
-<img src="docs/images/section.png" width="820" alt="중앙 단면">
-<p><sub>중앙 단면. 실린더 모양 하우징 안에 스크류 액추에이터가 들어 있고, 차체 아래에 선회 베어링과 슬립링이 있습니다.</sub></p>
+<img src="docs/images/section.png" width="820" alt="Centre section">
+<p><sub>Centre section. Each cylinder-shaped housing holds a lead-screw actuator; the slew bearing and slip ring sit under the body.</sub></p>
 </div>
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/inside.png" alt="덮개를 벗긴 내부"></td>
-<td width="50%"><img src="docs/images/reach.png" alt="최대로 뻗은 자세"></td>
+<td width="50%"><img src="docs/images/inside.png" alt="Inside with the covers removed"></td>
+<td width="50%"><img src="docs/images/reach.png" alt="Fully extended pose"></td>
 </tr>
 <tr>
-<td align="center"><sub>덮개를 벗긴 모습: ESP32, 드라이버 4개, 스윙 액추에이터</sub></td>
-<td align="center"><sub>최대로 뻗은 자세</sub></td>
+<td align="center"><sub>Covers removed: ESP32, 4 drivers, swing actuator</sub></td>
+<td align="center"><sub>Fully extended pose</sub></td>
 </tr>
 <tr>
-<td><img src="docs/images/hero.png" alt="전체 모습"></td>
-<td><img src="docs/images/views.png" alt="정면, 윗면, 측면, 아랫면"></td>
+<td><img src="docs/images/hero.png" alt="Overall view"></td>
+<td><img src="docs/images/views.png" alt="Front, top, side and bottom views"></td>
 </tr>
 <tr>
-<td align="center"><sub>전체 모습</sub></td>
-<td align="center"><sub>정면, 윗면, 측면, 아랫면</sub></td>
+<td align="center"><sub>Overall view</sub></td>
+<td align="center"><sub>Front, top, side, bottom</sub></td>
 </tr>
 </table>
 
-기능별 7개 모듈로 나누어 설계하고 마지막에 조립했습니다.
+The machine was designed as 7 functional modules and assembled at the end.
 
-| 모듈 | 구성 |
+| Module | Contents |
 |---|---|
-| M1 주행 | 트랙 프레임, 모터 2개, 12각 스프로킷, 아이들러, 롤러, 링크식 트랙(한쪽 40개), 볼트식 장력 조절 |
-| M2 블레이드 | 블레이드, 피벗 핀, 액추에이터 |
-| M3 선회 | 쇠구슬 56개 베어링, 링기어, 피니언, 모터, 슬립링 |
-| M4 상부 차체 | 프레임, 배터리, ESP32, 드라이버 4개, 덮개, 캐노피 |
-| M5 붐 스윙 | 포스트, 수직 핀, 액추에이터 |
-| M6 작업장치 | 붐, 암(145 mm), 버킷, 링크 판 4장 |
-| M7 직선 액추에이터 | 5곳 공용. 닫힘 100 mm, 편 길이 최대 140 mm |
+| M1 Travel | Track frame, 2 motors, 12-sided sprockets, idlers, rollers, linked tracks (40 links per side), bolt-type tensioner |
+| M2 Blade | Blade, pivot pins, actuator |
+| M3 Slew | Bearing with 56 steel balls, ring gear, pinion, motor, slip ring |
+| M4 Upper body | Frame, battery, ESP32, 4 drivers, covers, canopy |
+| M5 Boom swing | Post, vertical pin, actuator |
+| M6 Digging arm | Boom, arm (145 mm), bucket, 4 link plates |
+| M7 Linear actuator | Shared by 5 joints. 100 mm closed, up to 140 mm extended |
 
-자세한 내용은 [docs/DESIGN.md](docs/DESIGN.md)에 있습니다.
+Details are in [docs/DESIGN.md](docs/DESIGN.md) (in Korean).
 
-## 저장소 구성
+## Repository layout
 
 ```
-cad/          3D Builds(Partdown) 설계 원본: 부품 파일, 조립 파일, 조립 순서
-print/        출력 파일: 플레이트 6개, 각각 3MF와 STL
-electronics/  KiCad 회로도와 생성 스크립트
-firmware/     ESP32 Arduino 스케치
-docs/         설계 문서, 조립 순서, 이미지
+cad/          3D Builds (Partdown) design source: part files, assembly file, assembly steps
+print/        Print files: 6 plates, each as 3MF and STL
+electronics/  KiCad schematic and its generator script
+firmware/     ESP32 Arduino sketch
+docs/         Design notes, assembly steps, images
 ```
 
-## 출력
+## Printing
 
-`print/` 폴더의 3MF는 P1S 베드에 맞춰 배치되어 있습니다.
+The 3MF files in `print/` are arranged for the P1S bed.
 
-| 플레이트 | 재료 | 높이 | 서포트가 켜진 부품 |
+| Plate | Material | Height | Parts with supports enabled |
 |---|---|---|---|
-| 1 | PETG | 52 mm | 트랙 롤러, 상부 프레임 |
-| 2 | PETG | 51 mm | 트랙 롤러, 시트, 로드, 트랙 프레임 |
-| 3 | PETG | 26 mm | 트랙 롤러, 로드, 붐, 암 |
-| 4 | PETG | 84 mm | 로드, 트랙 롤러, 아이들러, 우측 덮개, 버킷 |
-| 5 | PETG | 208 mm | 좌측 덮개, 아이들러, 로드, 스윙 포스트 |
-| 6 | PLA | 21 mm | 상부 링 |
+| 1 | PETG | 52 mm | Track rollers, upper frame |
+| 2 | PETG | 51 mm | Track rollers, seat, rods, track frame |
+| 3 | PETG | 26 mm | Track rollers, rods, boom, arm |
+| 4 | PETG | 84 mm | Rods, track rollers, idlers, right cover, bucket |
+| 5 | PETG | 208 mm | Left cover, idlers, rods, swing post |
+| 6 | PLA | 21 mm | Upper ring |
 
-STL은 같은 배치이지만 출력 설정과 서포트 지정이 들어 있지 않습니다.
+The STL files use the same arrangement but carry no print settings or support assignments.
 
-## 구매 부품
+## Purchased parts
 
 <details>
-<summary>부품 목록 펼치기</summary>
+<summary>Show the parts list</summary>
 
 
-| 부품 | 수량 | 용도 |
+| Part | Qty | Use |
 |---|---|---|
-| 스크류 일체형 N20 모터, 6 V 100:1, M4 × 55 | 5 | 직선 액추에이터 |
-| M4 황동 너트 | 5 | 직선 액추에이터 |
-| N20 기어드 모터 6 V 380:1 | 2 | 주행 |
-| N20 기어드 모터 6 V 298:1 | 1 | 선회 |
-| 슬립링 6선, 지름 12 mm | 1 | 선회 배선 |
-| DRV8833 듀얼 모터 드라이버 보드 | 4 | 모터 구동 |
-| ESP32-DevKitC V4 (WROOM 모듈) | 1 | 제어 |
-| 2셀 리튬 배터리 7.4 V, 보호 회로 포함 | 1 | 전원 |
-| 5 V 강압 모듈 | 1 | ESP32 전원 |
-| 4 mm 쇠구슬 | 56 | 선회 베어링 |
-| M2, M3 나사와 너트, 쇠핀 Ø3·Ø4·Ø5 | 여러 개 | 결합과 관절 |
-| 2핀 커넥터, 전선, 케이블 타이, 수축 튜브 | 여러 개 | 배선 |
+| N20 motor with integrated lead screw, 6 V 100:1, M4 × 55 | 5 | Linear actuators |
+| M4 brass nut | 5 | Linear actuators |
+| N20 gearmotor, 6 V 380:1 | 2 | Travel |
+| N20 gearmotor, 6 V 298:1 | 1 | Slew |
+| Slip ring, 6 wires, 12 mm diameter | 1 | Slew wiring |
+| DRV8833 dual motor driver board | 4 | Motor drive |
+| ESP32-DevKitC V4 (WROOM module) | 1 | Control |
+| 2-cell lithium battery, 7.4 V, with protection circuit | 1 | Power |
+| 5 V step-down module | 1 | ESP32 power |
+| 4 mm steel ball | 56 | Slew bearing |
+| M2 and M3 screws and nuts, steel pins Ø3 / Ø4 / Ø5 | several | Fastening and joints |
+| 2-pin connectors, wire, cable ties, heat-shrink tubing | several | Wiring |
 
-배터리 홀더, ESP32, 드라이버, 강압 모듈의 치수는 구매 전에 넣은 가정값입니다. 실제 부품이 다르면 수납 자리를 고쳐야 합니다.
+The dimensions of the battery holder, ESP32, drivers and step-down module are assumptions made before purchase. If the real parts differ, their mounting pockets must be changed.
 
 </details>
 
-## 전장
+## Electronics
 
-<div align="center"><img src="docs/images/wiring.png" width="820" alt="배선 회로도"></div>
+<div align="center"><img src="docs/images/wiring.png" width="820" alt="Wiring schematic"></div>
 
-| 모터 | 드라이버 | IN1 | IN2 | 슬립링 |
+| Motor | Driver | IN1 | IN2 | Slip ring |
 |---|---|---|---|---|
-| 좌측 주행 | U1 A | GPIO32 | GPIO33 | 1, 2 |
-| 우측 주행 | U1 B | GPIO25 | GPIO26 | 3, 4 |
-| 블레이드 | U2 A | GPIO27 | GPIO14 | 5, 6 |
-| 선회 | U2 B | GPIO13 | GPIO4 | |
-| 붐 스윙 | U3 A | GPIO16 | GPIO17 | |
-| 붐 | U3 B | GPIO18 | GPIO19 | |
-| 암 | U4 A | GPIO21 | GPIO22 | |
-| 버킷 | U4 B | GPIO23 | GPIO5 | |
+| Left travel | U1 A | GPIO32 | GPIO33 | 1, 2 |
+| Right travel | U1 B | GPIO25 | GPIO26 | 3, 4 |
+| Blade | U2 A | GPIO27 | GPIO14 | 5, 6 |
+| Slew | U2 B | GPIO13 | GPIO4 | |
+| Boom swing | U3 A | GPIO16 | GPIO17 | |
+| Boom | U3 B | GPIO18 | GPIO19 | |
+| Arm | U4 A | GPIO21 | GPIO22 | |
+| Bucket | U4 B | GPIO23 | GPIO5 | |
 
-- 배터리는 드라이버 4개의 VIN과 강압 모듈로 직접 연결됩니다.
-- 모터 정격이 6 V이므로 펌웨어가 출력 비율을 약 71 %(6 V ÷ 8.4 V)로 제한합니다.
-- 회로에 전원 스위치와 퓨즈는 아직 없습니다.
+- The battery connects directly to the VIN of all 4 drivers and to the step-down module.
+- The motors are rated for 6 V, so the firmware limits the duty cycle to about 71 % (6 V ÷ 8.4 V).
+- The circuit has no power switch or fuse yet.
 
-## 펌웨어
+## Firmware
 
-`firmware/excavator_firmware/excavator_firmware.ino` (Arduino-ESP32 코어 3.x, 추가 라이브러리 없음)
+`firmware/excavator_firmware/excavator_firmware.ino` (Arduino-ESP32 core 3.x, no extra libraries)
 
-- ESP32가 Wi-Fi를 열고, 스마트폰 브라우저에서 `http://192.168.4.1`로 조종합니다.
-- 버튼을 누르고 있는 동안만 움직이고, 명령이 0.4초 동안 없으면 모든 모터를 끕니다.
-- 올리기 전에 `AP_PASS`를 8자 이상의 비밀번호로 바꿔야 합니다.
+- The ESP32 opens its own Wi-Fi network; you drive the machine from a smartphone browser at `http://192.168.4.1`.
+- A motor runs only while its button is held, and all motors stop if no command arrives for 0.4 s.
+- Change `AP_PASS` to a password of 8 or more characters before uploading.
 
-## 검증 상태
+## Verification status
 
 
-| 항목 | 방법 | 결과 |
+| Item | Method | Result |
 |---|---|---|
-| 부품 간 간섭 | 기본 자세 정밀 검사, 관절 16개 각 13단계 이동 | 추정 통과 |
-| 접은 버킷과 하부 | 1,368개 자세 격자 | 겹침 없음 (추정) |
-| 전 구간 연속 간섭 검사 | | **실행하지 않음** |
-| 붐 추력 (100 g) | 계산 | 필요 29 N, 정격 56 N |
-| 전복 (최대로 뻗고 100 g) | 무게중심 계산 | 복원/전복 비 약 1.4 |
-| 나사·핀 공구 접근 | 직선 경로 검사 70개 | 69개 추정 통과, 1개 의심 |
-| 회로 연결 | 회로도를 다시 읽어 의도와 대조 (92개) | 일치 |
-| KiCad ERC | | **실행하지 않음** |
-| 펌웨어 논리 | 대역 헤더로 PC에서 시험 | 통과 |
-| 펌웨어 ESP32 컴파일, 실제 보드 | | **하지 않음** |
-| 강도 (응력 해석) | | **하지 않음** |
-| 실물 출력과 조립 | | **하지 않음** |
+| Part-to-part interference | Precise check in the default pose; 16 joints moved through 13 steps each | Estimated pass |
+| Folded bucket vs. undercarriage | Grid of 1,368 poses | No overlap (estimated) |
+| Continuous full-range interference check | | **Not run** |
+| Boom thrust (100 g) | Calculation | 29 N needed, 56 N rated |
+| Tipping (fully extended, 100 g) | Centre-of-mass calculation | Restoring / tipping ratio about 1.4 |
+| Tool access to screws and pins | Straight-line path check, 70 fasteners | 69 estimated pass, 1 doubtful |
+| Circuit connections | Schematic read back and compared with the intended 92 connections | Match |
+| KiCad ERC | | **Not run** |
+| Firmware logic | Tested on a PC with stub headers | Pass |
+| Firmware compiled for ESP32, real board | | **Not done** |
+| Strength (stress analysis) | | **Not done** |
+| Real print and assembly | | **Not done** |
 
-## 알려진 한계
+## Known limitations
 
-- 액추에이터에 위치 센서가 없어, 끝 멈춤에 닿아도 모터가 계속 밉니다.
-- 액추에이터가 느립니다. 붐을 끝에서 끝까지 움직이는 데 23초 이상 걸립니다.
-- 붐을 끝까지 내리면 버킷이 지면 아래로 내려갑니다.
-- 선회 베어링의 구슬 틈과 기어 이면 틈이 약 0.1 mm로, FDM 출력 오차와 같은 크기입니다.
-- 트랙 핀은 모델에 없습니다. 1.75 mm 필라멘트 조각 80개를 잘라 씁니다.
-- 작업장치 전선은 스윙 포스트를 넘어가야 하고, 전선 자체는 모델에 없습니다.
+- The actuators have no position sensors, so a motor keeps pushing after it reaches its end stop.
+- The actuators are slow. Moving the boom from end to end takes 23 s or more.
+- With the boom fully lowered, the bucket goes below ground level.
+- The ball clearance in the slew bearing and the gear backlash are about 0.1 mm, the same size as FDM print error.
+- The track pins are not in the model. Cut 80 pieces of 1.75 mm filament instead.
+- The digging-arm wires have to cross over the swing post, and the wires themselves are not modelled.
 
-## 안전
+## Safety
 
-- 액추에이터는 정지 시 약 445 N을 낼 수 있습니다. 전원이 들어온 동안 관절, 트랙, 기어에 손을 넣지 마세요.
-- 리튬 배터리는 보호 회로가 있는 것을 쓰고, 합선되지 않게 하세요.
-- 쇠구슬과 작은 부품은 삼킬 수 있는 크기입니다.
-- 최대로 뻗은 상태에서 버킷 하중이 약 160~210 g이면 넘어갑니다(계산값).
+- An actuator can push with about 445 N at stall. Keep hands out of the joints, tracks and gears while power is on.
+- Use a lithium battery with a protection circuit, and keep it from short-circuiting.
+- The steel balls and small parts are small enough to swallow.
+- Fully extended, the machine tips over at a bucket load of about 160 to 210 g (calculated).
 
-## 만든 방법
+## How it was made
 
-메커니즘은 Machines Inside 3D의 영상 [How a Mini Excavator Works [3D]](https://youtu.be/miTBoBJVIjs)를 참고했고, 모델링과 검사는 Claude 3D Builds로 진행했습니다. 회로도는 KiCad 형식입니다.
+The mechanisms follow the video [How a Mini Excavator Works [3D]](https://youtu.be/miTBoBJVIjs) by Machines Inside 3D. Modelling and checks were done in Claude 3D Builds. The schematic is in KiCad format.
 
-## 라이선스
+## License
 
 [MIT](LICENSE)
