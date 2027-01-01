@@ -1,5 +1,5 @@
 partdown 3
-part "스크류 모터" {
+part "Screw motor" {
   material "304 stainless"
   color "#b9bcc2"
   mass 16 g

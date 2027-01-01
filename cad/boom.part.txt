@@ -1,17 +1,17 @@
 partdown 3
-part "붐" {
+part "Boom" {
   material "PETG"
   color "#e0a526"
   made by print
   or made by print, material "PLA"
   or made by print, material "ABS"
 
-  param width = 26 mm in 24..30 mm "붐 폭"
-  param foot_w = 19.6 mm in 19..19.8 mm "발 폭 (I5 지지 폭 20 mm 안)"
-  param fork_gap = 13.6 mm in 13.4..14.5 mm "암이 들어가는 틈"
-  param foot_pin_d = 4.3 mm in 4.1..4.6 mm "발 핀 구멍 (헐거움)"
-  param arm_pin_d = 4 mm in 3.9..4.2 mm "암 핀 구멍 (박음)"
-  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+  param width = 26 mm in 24..30 mm "Boom width"
+  param foot_w = 19.6 mm in 19..19.8 mm "Foot width (inside the 20 mm I5 support width)"
+  param fork_gap = 13.6 mm in 13.4..14.5 mm "Gap the arm fits into"
+  param foot_pin_d = 4.3 mm in 4.1..4.6 mm "Foot pin hole (loose fit)"
+  param arm_pin_d = 4 mm in 3.9..4.2 mm "Arm pin hole (press fit)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "Actuator pin hole (press fit)"
 
   // Drawn with the foot pin at the origin and the arm pin 230 mm in front of it, toward -Y
   // Bent beam: 249 mm long over all, so it fits a 250 mm print

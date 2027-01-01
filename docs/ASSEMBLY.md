@@ -1,224 +1,224 @@
-# 조립 순서
+# Assembly steps
 
-총 36단계입니다. 3D Builds의 조립 순서 탭에서 그대로 옮긴 내용이며, **실물로 조립해 검증한 순서는 아닙니다.**
+36 steps in total, copied from the assembly tab in 3D Builds. **This order has not been verified by assembling real parts.**
 
-## 공구
+## Tools
 
-- 2.5 mm 육각 렌치
-- 5.5 mm 스패너
-- 작은 십자 드라이버
-- 작은 망치
-- 니퍼
-- 인두
-- 핀셋
+- 2.5 mm hex key
+- 5.5 mm wrench
+- Small Phillips screwdriver
+- Small hammer
+- Flush cutters
+- Soldering iron
+- Tweezers
 
-## 단계
+## Steps
 
-### 1. 주행 모터 2개 끼우기
+### 1. Fit the 2 travel motors
 
-- 모터 단자에 전선 2가닥씩 먼저 납땜합니다.
-- 모터를 가운데에서 바깥쪽으로 밀어 끝 벽에 닿게 합니다.
-- 전선은 뒤 벽 구멍으로 빼 둡니다.
+- Solder 2 wires to each motor's terminals first.
+- Push each motor outward from the middle until it touches the end wall.
+- Lead the wires out through the hole in the rear wall.
 
-### 2. 모터 고정 나사 조이기
+### 2. Tighten the motor clamp screws
 
-- M3 x 12 나사를 위에서 넣어 모터가 흔들리지 않을 만큼만 조입니다.
-- 세게 조이면 출력물이 갈라질 수 있습니다.
+- Insert the M3 x 12 screws from above and tighten only until the motors stop wobbling.
+- Overtightening can crack the printed part.
 
-### 3. 스프로킷을 모터 축에 끼우기
+### 3. Fit the sprockets on the motor shafts
 
-- 축의 평평한 면과 구멍의 평평한 면을 맞춰 손으로 눌러 끼웁니다.
+- Line up the flat on the shaft with the flat in the hole and press on by hand.
 
-### 4. 롤러 8개 달기
+### 4. Mount the 8 rollers
 
-- 롤러마다 M3 x 35 나사를 축으로 끼웁니다.
-- 롤러가 손으로 돌 때까지만 조입니다.
+- Use an M3 x 35 screw as the axle of each roller.
+- Tighten only as far as the roller still turns by hand.
 
-### 5. 장력 볼트와 슬라이더 넣기
+### 5. Insert the tension bolts and sliders
 
-- M3 너트를 프레임 아래쪽 자리에 넣습니다.
-- 육각 볼트 머리를 슬라이더의 육각 홈에 끼웁니다.
-- 슬라이더를 앞에서 홈에 밀어 넣으면서 너트를 돌려 볼트를 물립니다.
+- Put the M3 nuts in their pockets on the underside of the frame.
+- Fit the hex bolt heads into the hex pockets of the sliders.
+- Push each slider into its groove from the front while turning the nut to engage the bolt.
 
-### 6. 아이들러 2개 달기
+### 6. Mount the 2 idlers
 
-- 아이들러를 슬라이더 옆에 대고 M3 x 35 나사를 축으로 끼웁니다.
-- 손으로 돌 때까지만 조입니다.
+- Hold each idler against its slider and insert an M3 x 35 screw as the axle.
+- Tighten only as far as it still turns by hand.
 
-### 7. 오른쪽 트랙을 이어 감기
+### 7. Link and wrap the right track
 
-- 1.75 mm 필라멘트를 40 mm 길이로 80개 자릅니다.
-- 링크 40개를 이 핀으로 이어 띠를 만듭니다.
-- 띠를 스프로킷, 롤러, 아이들러에 감고 마지막 핀을 끼웁니다.
-- 링크 돌기가 바퀴 홈에 들어가야 합니다.
+- Cut 1.75 mm filament into 80 pieces, each 40 mm long.
+- Join 40 links with these pins to make a belt.
+- Wrap the belt around the sprocket, rollers and idler, then insert the last pin.
+- The link teeth must sit in the wheel grooves.
 
-### 8. 왼쪽 트랙을 감고 장력 맞추기
+### 8. Wrap the left track and set the tension
 
-- 왼쪽도 같은 방법으로 감습니다.
-- 스패너로 장력 너트를 돌려 아이들러를 앞으로 밉니다.
-- 트랙이 처지지 않고 손으로 돌 때 멈춥니다.
-- 핀이 빠지면 양 끝을 인두로 살짝 눌러 넓힙니다.
+- Wrap the left side the same way.
+- Turn the tension nut with the wrench to push the idler forward.
+- Stop when the track does not sag and still turns by hand.
+- If pins slip out, press both ends lightly with the soldering iron to widen them.
 
-### 9. 하부 링을 덱에 고정하기
+### 9. Fix the lower ring to the deck
 
-- 톱니가 있는 하부 링을 덱 위에 놓고 구멍 6개를 맞춥니다.
-- M3 x 10 나사 6개를 덱 아래에서 위로 조입니다.
-- 앞쪽 나사는 다음 단계의 액추에이터에 가려지므로 지금 꼭 조입니다.
+- Place the toothed lower ring on the deck and line up the 6 holes.
+- Tighten 6 M3 x 10 screws upward from under the deck.
+- Be sure to tighten the front screw now, because the actuator fitted in a later step covers it.
 
-### 10. 스크류 모터 5개에 전선 달기
+### 10. Wire the 5 screw motors
 
-- 스크류 모터마다 전선 2가닥을 납땜합니다.
-- 모터를 하우징 반쪽의 자리에 놓고 전선을 뒤쪽 구멍으로 뺍니다.
-- 인두 끝은 뜨거우니 받침대에 두고 작업합니다.
+- Solder 2 wires to each screw motor.
+- Lay the motor in its seat in a housing half and lead the wires out through the rear hole.
+- The soldering iron tip is hot, so keep it in its stand while you work.
 
-### 11. 로드에 M4 너트 끼우기
+### 11. Fit the M4 nuts in the rods
 
-- M4 황동 너트를 로드 옆 홈에 밀어 넣습니다.
+- Slide an M4 brass nut into the slot in the side of each rod.
 
-### 12. 로드를 스크류에 돌려 끼우기
+### 12. Thread the rods onto the screws
 
-- 로드를 스크류에 대고 모터 축을 손으로 돌려 끝까지 감습니다.
-- 로드의 리브를 하우징 홈에 맞춥니다.
-- 스크류에 그리스를 얇게 바릅니다.
+- Hold the rod against the screw and turn the motor shaft by hand until it is fully wound in.
+- Line up the ribs on the rod with the housing grooves.
+- Apply a thin coat of grease to the screw.
 
-### 13. 하우징을 닫고 링과 나사 조이기
+### 13. Close the housings and fit the rings and screws
 
-- 다른 반쪽을 덮고 앞 링을 끼웁니다.
-- M2 나사 2개를 양쪽에서 조입니다.
-- 로드가 손으로 밀리지 않고 스크류를 돌릴 때만 움직여야 합니다.
+- Put the other half on and fit the front ring.
+- Tighten the 2 M2 screws, one from each side.
+- The rod must not move when pushed by hand, only when the screw turns.
 
-### 14. 블레이드 액추에이터 넣기
+### 14. Install the blade actuator
 
-- 스트로크 20 mm 액추에이터를 앞 벽 홈으로 넣습니다.
-- 모터 쪽 눈을 덱 아래 판 사이에 맞추고 3 x 14 mm 핀을 옆에서 끼웁니다.
-- 전선은 가운데 구멍 쪽으로 보냅니다.
+- Insert the 20 mm stroke actuator through the slot in the front wall.
+- Line up the motor-side eye between the plates under the deck and insert a 3 x 14 mm pin from the side.
+- Lead the wires toward the centre hole.
 
-### 15. 블레이드 달기
+### 15. Mount the blade
 
-- 블레이드 팔을 프레임 앞 러그 안쪽에 댑니다.
-- 3 x 12 mm 핀을 안쪽에서 바깥쪽으로 끼웁니다.
-- 로드 눈은 블레이드 가운데에 3 x 14 mm 핀으로 답니다.
+- Hold the blade arms against the inside of the front frame lugs.
+- Insert the 3 x 12 mm pins from the inside outward.
+- Attach the rod eye to the middle of the blade with a 3 x 14 mm pin.
 
-### 16. 선회 모터와 피니언 달기
+### 16. Mount the slew motor and pinion
 
-- 모터를 상부 링 옆 자리에 축이 아래로 가게 세웁니다.
-- 고정판을 M3 x 10 나사 2개로 조입니다.
-- 피니언을 축의 평평한 면에 맞춰 눌러 끼웁니다.
+- Stand the motor in the seat at the side of the upper ring with its shaft pointing down.
+- Fasten the clamp plate with 2 M3 x 10 screws.
+- Line the pinion up with the flat on the shaft and press it on.
 
-### 17. 슬립링 끼우기
+### 17. Fit the slip ring
 
-- 슬립링을 상부 링 가운데 구멍에 위에서 꽂습니다.
-- 아래쪽 전선 6가닥은 구멍 아래로 늘어뜨립니다.
+- Insert the slip ring into the centre hole of the upper ring from above.
+- Let the 6 lower wires hang down through the hole.
 
-### 18. 클램프 링과 쇠구슬 넣기
+### 18. Insert the clamp ring and steel balls
 
-- 클램프 링을 하부 링 허브에 위에서 걸칩니다.
-- 홈에 그리스를 바르고 4 mm 쇠구슬 56개를 한 줄로 놓습니다.
-- 구슬은 작아서 삼킬 수 있으니 아이 손이 닿지 않게 둡니다.
+- Place the clamp ring over the lower ring hub from above.
+- Grease the groove and lay 56 steel balls of 4 mm in a single row.
+- The balls are small enough to swallow, so keep them away from children.
 
-### 19. 상부 링을 얹고 조이기
+### 19. Put on the upper ring and tighten it
 
-- 슬립링 전선을 덱 구멍으로 내리면서 상부 링을 얹습니다.
-- 피니언이 톱니에 물리게 합니다.
-- M3 x 10 나사 6개로 클램프 링을 당겨 올립니다.
-- 링이 덜컹거리지 않고 손으로 돌 때 멈춥니다.
+- Lower the upper ring into place while feeding the slip ring wires through the deck hole.
+- Make sure the pinion meshes with the ring gear.
+- Pull the clamp ring up with 6 M3 x 10 screws.
+- Stop when the ring does not rattle and still turns by hand.
 
-### 20. 하부 전선 6가닥 잇기
+### 20. Connect the 6 lower wires
 
-- 슬립링 아래 전선을 주행 모터 2개와 블레이드 모터에 잇습니다.
-- 덱 아래 막대에 케이블 타이로 묶어 당겨도 풀리지 않게 합니다.
-- 맨 전선끼리 닿지 않게 수축 튜브를 씌웁니다.
+- Connect the lower slip ring wires to the 2 travel motors and the blade motor.
+- Tie them to the bar under the deck with a cable tie so that a pull cannot loosen them.
+- Cover the joints with heat-shrink tubing so that bare wires cannot touch.
 
-### 21. 캐노피를 상부 프레임에 세우기
+### 21. Stand the canopy on the upper frame
 
-- 기둥 4개를 바닥 소켓에 꽂습니다.
-- M3 x 12 나사 4개를 바닥 아래에서 위로 조입니다.
+- Insert the 4 posts into the floor sockets.
+- Tighten 4 M3 x 12 screws upward from under the floor.
 
-### 22. 상부 프레임을 상부 링에 고정하기
+### 22. Fix the upper frame to the upper ring
 
-- 선회 모터가 바닥 구멍으로 올라오게 맞춰 얹습니다.
-- 슬립링 위쪽 전선을 가운데 구멍으로 올립니다.
-- M3 x 8 나사 6개를 위에서 조입니다.
+- Lower it so that the slew motor comes up through the floor opening.
+- Bring the upper slip ring wires up through the centre hole.
+- Tighten 6 M3 x 8 screws from above.
 
-### 23. 스윙 포스트 달기
+### 23. Mount the swing post
 
-- 포스트의 너클을 앞쪽 위아래 귀 사이에 넣습니다.
-- 5 x 50 mm 핀을 위에서 두드려 끼웁니다.
-- 포스트가 좌우로 가볍게 돌아야 합니다.
+- Put the post's knuckle between the upper and lower ears at the front.
+- Tap in the 5 x 50 mm pin from above.
+- The post must swing freely left and right.
 
-### 24. 스윙 액추에이터 달기
+### 24. Mount the swing actuator
 
-- 스트로크 30 mm 액추에이터를 씁니다.
-- 모터 쪽은 프레임 판 사이에 3 x 18 mm 핀으로 답니다.
-- 로드 쪽은 포스트 포크에 3 x 14 mm 핀으로 답니다.
+- Use the 30 mm stroke actuator.
+- Attach the motor side between the frame plates with a 3 x 18 mm pin.
+- Attach the rod side to the post fork with a 3 x 14 mm pin.
 
-### 25. 배터리 홀더 고정하기
+### 25. Secure the battery holder
 
-- 아직 전지는 넣지 않습니다.
-- 홀더를 뒤쪽 울타리 안에 놓고 띠를 M3 x 12 나사 2개로 조입니다.
+- Do not insert the cells yet.
+- Place the holder inside the rear fence and fasten the strap with 2 M3 x 12 screws.
 
-### 26. 드라이버 납땜 후 보드 꽂기
+### 26. Solder the drivers, then insert the boards
 
-- 드라이버 4개는 꽂기 전에 전선을 먼저 납땜합니다: 전원 2가닥, 신호 4가닥, 모터 출력 4가닥.
-- 인두 끝은 뜨거우니 받침대에 두고 작업합니다.
-- ESP32는 울타리 안에 놓습니다.
-- 납땜한 드라이버는 양 끝 홈에 세워 꽂고, 강압 모듈도 홈에 꽂습니다.
-- 보드 크기가 자리와 다르면 억지로 누르지 않습니다.
+- Solder the wires to the 4 drivers before inserting them: 2 power, 4 signal and 4 motor output wires each.
+- The soldering iron tip is hot, so keep it in its stand while you work.
+- Place the ESP32 inside its fence.
+- Stand the soldered drivers in the slots that hold both ends, and insert the step-down module in its slot too.
+- If a board does not match its slot, do not force it.
 
-### 27. 붐 액추에이터를 포스트에 달기
+### 27. Attach the boom actuator to the post
 
-- 스트로크 40 mm 액추에이터를 씁니다.
-- 모터 쪽 눈을 포스트 아래 러그에 3 x 20 mm 핀으로 답니다.
+- Use a 40 mm stroke actuator.
+- Attach the motor-side eye to the lower lug of the post with a 3 x 20 mm pin.
 
-### 28. 붐을 포스트에 달기
+### 28. Attach the boom to the post
 
-- 붐 아래 끝을 포스트의 두 판 사이에 넣고 4 x 32 mm 핀을 끼웁니다.
-- 로드 눈을 붐 아래 러그에 3 x 15 mm 핀으로 답니다.
+- Put the lower end of the boom between the two plates of the post and insert the 4 x 32 mm pin.
+- Attach the rod eye to the lower boom lug with a 3 x 15 mm pin.
 
-### 29. 암 액추에이터를 붐에 달기
+### 29. Attach the arm actuator to the boom
 
-- 끝 멈춤이 30 mm인 액추에이터를 씁니다.
-- 40 mm짜리를 달면 버킷이 블레이드에 닿을 수 있습니다.
-- 모터 쪽 눈을 붐 위 러그에 3 x 15 mm 핀으로 답니다.
+- Use the actuator with the 30 mm end stop.
+- With a 40 mm one, the bucket can hit the blade.
+- Attach the motor-side eye to the upper boom lug with a 3 x 15 mm pin.
 
-### 30. 암 달기
+### 30. Mount the arm
 
-- 암을 붐 끝 포크에 넣고 4 x 26 mm 핀을 끼웁니다.
-- 암 뒤쪽 홈에 로드 눈을 넣고 3 x 13 mm 핀을 끼웁니다.
+- Put the arm in the fork at the end of the boom and insert the 4 x 26 mm pin.
+- Put the rod eye in the slot at the rear of the arm and insert a 3 x 13 mm pin.
 
-### 31. 버킷과 링크 달기
+### 31. Mount the bucket and links
 
-- 버킷을 암 끝에 4 x 22 mm 핀으로 답니다.
-- 가이드 링크 2장은 암에 3 x 25 mm 핀으로 답니다.
-- 티핑 링크 2장은 버킷에 3 x 32 mm 핀으로 답니다.
+- Attach the bucket to the end of the arm with a 4 x 22 mm pin.
+- Attach the 2 guide links to the arm with a 3 x 25 mm pin.
+- Attach the 2 tipping links to the bucket with a 3 x 32 mm pin.
 
-### 32. 버킷 액추에이터 달기
+### 32. Mount the bucket actuator
 
-- 스트로크 40 mm 액추에이터를 씁니다.
-- 모터 쪽은 암 위 러그에 3 x 13 mm 핀으로 답니다.
-- 로드 눈, 가이드 링크, 티핑 링크를 3 x 32 mm 핀 하나로 꿰어 잇습니다.
+- Use a 40 mm stroke actuator.
+- Attach the motor side to the upper arm lug with a 3 x 13 mm pin.
+- Join the rod eye, guide links and tipping links with a single 3 x 32 mm pin.
 
-### 33. 전선을 보드에 잇기
+### 33. Connect the wires to the boards
 
-- 드라이버에 미리 달아 둔 출력 전선을 모터 8개의 전선과 2핀 커넥터로 잇습니다.
-- 붐, 암, 버킷 전선 6가닥은 앞벽 홈을 지나 막대에 케이블 타이로 묶습니다.
-- 관절마다 전선을 10 mm쯤 느슨하게 둡니다.
-- 모터 정격이 6 V이므로 2셀 전압을 그대로 걸지 않게 출력을 제한합니다.
+- Join the output wires already on the drivers to the wires of the 8 motors with the 2-pin connectors.
+- Run the 6 boom, arm and bucket wires through the front wall slot and tie them to the bar with a cable tie.
+- Leave about 10 mm of slack in the wires at each joint.
+- The motors are rated for 6 V, so limit the output and never apply the full 2-cell voltage.
 
-### 34. 전지를 넣고 하나씩 움직여 보기
+### 34. Insert the cells and test one motor at a time
 
-- 끼일 수 있습니다: 액추에이터는 손가락을 다칠 만큼 세게 밉니다.
-- 전원이 들어온 동안 관절, 트랙, 톱니에 손을 대지 않습니다.
-- 극성을 확인하고 보호 회로가 있는 전지를 넣습니다.
-- 모터를 하나씩 짧게 돌려 방향과 끝 멈춤을 확인합니다.
+- Pinch hazard: the actuators push hard enough to injure fingers.
+- Keep hands off the joints, tracks and gears while power is on.
+- Check the polarity and insert cells that have a protection circuit.
+- Run each motor briefly, one at a time, to check its direction and end stops.
 
-### 35. 덮개 3개 닫기
+### 35. Close the 3 covers
 
-- 좌측 덮개와 우측 덮개는 M3 x 6 나사 1개씩으로 고정합니다.
-- 엔진 덮개는 양옆에서 M3 x 6 나사 2개로 고정합니다.
-- 전선이 덮개에 눌리지 않게 통로로 정리합니다.
+- Fasten the left cover and the right cover with one M3 x 6 screw each.
+- Fasten the engine cover with 2 M3 x 6 screws, one from each side.
+- Route the wires through their channels so that the covers do not pinch them.
 
-### 36. 시트, 조이스틱, 머플러 끼우기
+### 36. Fit the seat, joysticks and muffler
 
-- 핀을 구멍에 눌러 끼웁니다.
-- 헐거우면 접착제를 한 방울 씁니다.
+- Press the pins into the holes.
+- If one is loose, use a drop of glue.

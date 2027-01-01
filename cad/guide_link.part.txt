@@ -1,15 +1,15 @@
 partdown 3
-part "가이드 링크" {
+part "Guide link" {
   material "PETG"
   color "#5b6470"
   made by print
   or made by print, material "PLA"
   or made by laser, material "6061-T6"
 
-  param length = 33 mm in 30..36 mm "핀 사이 거리"
-  param plate_t = 3 mm in 2.5..4 mm "판 두께"
-  param arm_pin_d = 3 mm in 2.9..3.2 mm "암 쪽 핀 구멍 (박음)"
-  param rod_pin_d = 3.3 mm in 3.1..3.6 mm "로드 쪽 핀 구멍 (헐거움)"
+  param length = 33 mm in 30..36 mm "Distance between pins"
+  param plate_t = 3 mm in 2.5..4 mm "Plate thickness"
+  param arm_pin_d = 3 mm in 2.9..3.2 mm "Arm-side pin hole (press fit)"
+  param rod_pin_d = 3.3 mm in 3.1..3.6 mm "Rod-side pin hole (loose fit)"
 
   // Drawn as the right-hand plate: the arm pin is on the X axis, the plate 9.8 mm out from the middle
   // why: 9.8 mm out, so the plate passes outside the actuator's 19 mm ring

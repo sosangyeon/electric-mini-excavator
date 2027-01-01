@@ -1,11 +1,11 @@
 partdown 3
-part "엔진 덮개" {
+part "Engine cover" {
   material "PETG"
   color "#e0a526"
   made by print(walls: 3, infill: 15)
   or made by print(walls: 3, infill: 15), material "PLA"
 
-  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall thickness"
 
   // Drawn in the frame's axes. A lift-off cover over the battery, shaped like the engine hood, with a dummy muffler.
   sketch plan on xy(25.6 mm) {

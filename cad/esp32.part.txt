@@ -1,5 +1,5 @@
 partdown 3
-part "ESP32 개발 보드" {
+part "ESP32 dev board" {
   material "FR4"
   color "#1f5d3a"
   mass 10 g

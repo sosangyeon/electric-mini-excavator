@@ -1,12 +1,12 @@
 partdown 3
-part "로드" {
+part "Rod" {
   material "PETG"
   color "#c8ccd0"
   made by print
   or made by print, material "PLA"
 
-  param rod_d = 10 mm in 9..10 mm "로드 지름"
-  param pin_d = 3.2 mm in 3..3.5 mm "핀 구멍 지름"
+  param rod_d = 10 mm in 9..10 mm "Rod diameter"
+  param pin_d = 3.2 mm in 3..3.5 mm "Pin hole diameter"
 
   // Drawn closed: rear face 1 mm in front of the housing's wall
   sketch body_plan on yz(42.4 mm) { outline = circle(d: rod_d) }

@@ -1,5 +1,5 @@
 partdown 3
-part "스윙 포스트" {
+part "Swing post" {
   material "PETG"
   color "#e0a526"
   // why: 4 walls and 40% infill, because every boom and swing load passes through this part
@@ -7,12 +7,12 @@ part "스윙 포스트" {
   or made by print(walls: 4, infill: 40), material "PLA"
   or made by print(walls: 4, infill: 40), material "ABS"
 
-  param foot_gap = 20 mm in 19.8..22 mm "붐 발 지지 폭 (I5)"
-  param foot_pin_d = 4 mm in 3.9..4.2 mm "붐 발 핀 구멍 (I5, 박음)"
-  param cyl_pin_d = 3 mm in 2.9..3.2 mm "붐 액추에이터 아래 핀 구멍 (박음)"
-  param pivot_d = 5.3 mm in 5.1..5.6 mm "스윙 핀 구멍 (I4, 헐거움)"
-  param lug_pin_d = 3 mm in 2.9..3.2 mm "스윙 액추에이터 핀 구멍 (박음)"
-  param cheek = 6 mm in 4..8 mm "볼 두께"
+  param foot_gap = 20 mm in 19.8..22 mm "Boom foot support width (I5)"
+  param foot_pin_d = 4 mm in 3.9..4.2 mm "Boom foot pin hole (I5, press fit)"
+  param cyl_pin_d = 3 mm in 2.9..3.2 mm "Boom actuator lower pin hole (press fit)"
+  param pivot_d = 5.3 mm in 5.1..5.6 mm "Swing pin hole (I4, loose fit)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "Swing actuator pin hole (press fit)"
+  param cheek = 6 mm in 4..8 mm "Cheek thickness"
 
   // Drawn with the swing pin on the z axis and the boom foot pin at z 0. The boom points toward -Y
   // why: the foot pin is 26 mm in front of the swing pin, so the boom's 9.5 mm eye clears the knuckle

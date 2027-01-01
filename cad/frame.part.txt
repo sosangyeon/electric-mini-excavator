@@ -1,5 +1,5 @@
 partdown 3
-part "상부 프레임" {
+part "Upper frame" {
   material "PETG"
   color "#3d444d"
   // why: 4 walls and 30% infill, because the boom's loads pass from the ears through the floor to the six slewing bolts
@@ -7,11 +7,11 @@ part "상부 프레임" {
   or made by print(walls: 4, infill: 30), material "PLA"
   or made by print(walls: 4, infill: 30), material "ABS"
 
-  param pivot_d = 5 mm in 4.9..5.2 mm "스윙 핀 구멍 (I4, 박음)"
-  param anchor_pin_d = 3 mm in 2.9..3.2 mm "스윙 액추에이터 고정 핀 구멍 (박음)"
-  param wire_d = 8 mm in 6..10 mm "작업장치 전선 홈 폭 (I7)"
-  param bolt_d = 3.4 mm in 3.2..3.6 mm "M3 볼트 구멍"
-  param socket_d = 9.3 mm in 9.1..9.6 mm "캐노피 기둥 소켓"
+  param pivot_d = 5 mm in 4.9..5.2 mm "Swing pin hole (I4, press fit)"
+  param anchor_pin_d = 3 mm in 2.9..3.2 mm "Swing actuator anchor pin hole (press fit)"
+  param wire_d = 8 mm in 6..10 mm "Digging-arm wire slot width (I7)"
+  param bolt_d = 3.4 mm in 3.2..3.6 mm "M3 bolt hole"
+  param socket_d = 9.3 mm in 9.1..9.6 mm "Canopy post socket"
 
   // Drawn with the slewing axis on z, z 0 at the track frame's deck top, and the front toward -Y.
   // The floor lies on the upper ring's top face, 21.6 mm above the deck.

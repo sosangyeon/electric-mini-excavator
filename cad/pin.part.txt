@@ -1,12 +1,12 @@
 partdown 3
-part "핀" {
+part "Pin" {
   material "1018 steel"
   color "#c8ccd0"
   bought
   designation "ISO 2338 dowel pin {d:mm} x {length:mm}"
 
-  param d = 3 mm in 2..6 mm "지름"
-  param length = 20 mm in 8..60 mm "길이"
+  param d = 3 mm in 2..6 mm "Diameter"
+  param length = 20 mm in 8..60 mm "Length"
 
   sketch plan on yz { outline = circle(d: d) }
   pin = extrude(plan, length, both: true)

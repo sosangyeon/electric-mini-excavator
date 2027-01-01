@@ -1,5 +1,5 @@
 partdown 3
-part "모터 드라이버 보드" {
+part "Motor driver board" {
   material "FR4"
   color "#6b2f8a"
   mass 1.5 g

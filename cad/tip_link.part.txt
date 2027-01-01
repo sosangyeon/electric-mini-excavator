@@ -1,14 +1,14 @@
 partdown 3
-part "티핑 링크" {
+part "Tipping link" {
   material "PETG"
   color "#5b6470"
   made by print
   or made by print, material "PLA"
   or made by laser, material "6061-T6"
 
-  param length = 36 mm in 32..40 mm "핀 사이 거리"
-  param plate_t = 3 mm in 2.5..4 mm "판 두께"
-  param pin_d = 3 mm in 2.9..3.2 mm "핀 구멍 (박음)"
+  param length = 36 mm in 32..40 mm "Distance between pins"
+  param plate_t = 3 mm in 2.5..4 mm "Plate thickness"
+  param pin_d = 3 mm in 2.9..3.2 mm "Pin hole (press fit)"
 
   // Drawn as the right-hand plate: the rod pin is on the X axis, the plate 13.1 mm out, outside the guide link
   sketch plate_plan on yz(13.1 mm) { outline = slot(from: [0, 0], to: [-length, 0], width: 10 mm) }

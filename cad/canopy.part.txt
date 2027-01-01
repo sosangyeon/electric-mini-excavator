@@ -1,13 +1,13 @@
 partdown 3
-part "캐노피" {
+part "Canopy" {
   material "PETG"
   color "#e0a526"
   // why: solid posts, because they are slender and take the load when the model is lifted by its roof
   made by print(walls: 4, infill: 100)
   or made by print(walls: 4, infill: 100), material "PLA"
 
-  param post_d = 9 mm in 8..10 mm "기둥 지름"
-  param roof_z = 229 mm in 180..240 mm "지붕 아랫면 높이 (하부 덱 윗면 기준)"
+  param post_d = 9 mm in 8..10 mm "Post diameter"
+  param roof_z = 229 mm in 180..240 mm "Roof underside height (from the top of the lower deck)"
 
   // Drawn in the frame's axes. Four posts stand in the floor's sockets and carry the roof.
   sketch post_plan on xy(25.6 mm) { outline = repeat(circle(d: post_d), at: [[-84 mm, -80 mm], [-40 mm, -80 mm], [-84 mm, 43 mm], [-40 mm, 43 mm]]) }

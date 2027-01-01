@@ -1,5 +1,5 @@
 partdown 3
-part "M4 너트" {
+part "M4 nut" {
   material "360 brass"
   color "#c9a227"
   bought

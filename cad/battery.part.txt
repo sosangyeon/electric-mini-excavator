@@ -1,5 +1,5 @@
 partdown 3
-part "배터리 홀더 (18650 2셀)" {
+part "Battery holder (2 x 18650)" {
   material "ABS"
   color "#20242a"
   mass 100 g

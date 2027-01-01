@@ -1,5 +1,5 @@
 partdown 3
-part "M2 나사" {
+part "M2 screw" {
   material "304 stainless"
   color "#8a8f98"
   bought

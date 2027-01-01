@@ -1,14 +1,14 @@
 partdown 3
-part "하우징 반쪽" {
+part "Housing half" {
   material "PETG"
   color "#e0a526"
   made by print
   or made by print, material "PLA"
 
-  param stroke = 40 mm in 20..40 mm "스트로크"
-  param bore_d = 10.4 mm in 10.2..11 mm "로드 구멍 지름"
-  param barrel_d = 16 mm in 15..18 mm "배럴 바깥지름"
-  param pin_d = 3.2 mm in 3..3.5 mm "핀 구멍 지름"
+  param stroke = 40 mm in 20..40 mm "Stroke"
+  param bore_d = 10.4 mm in 10.2..11 mm "Rod bore diameter"
+  param barrel_d = 16 mm in 15..18 mm "Barrel outer diameter"
+  param pin_d = 3.2 mm in 3..3.5 mm "Pin hole diameter"
   // rough: N20 body taken as 10 x 12 x 26 mm; the pocket adds 0.4 mm all round
   let pocket_x0 = 9 mm
   let pocket_x1 = 35.4 mm

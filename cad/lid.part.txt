@@ -1,11 +1,11 @@
 partdown 3
-part "좌측 덮개 (연료 탱크)" {
+part "Left cover (fuel tank)" {
   material "PETG"
   color "#e0a526"
   made by print(walls: 3, infill: 15)
   or made by print(walls: 3, infill: 15), material "PLA"
 
-  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall thickness"
 
   // Drawn in the frame's axes. A lift-off box over the boards, with the seat on its front and a fuel-tank shape behind it.
   sketch base_plan on xy(25.6 mm) { outline = rect(55 mm, 72 mm, center: [-61.5 mm, 0], corner: 5 mm) }

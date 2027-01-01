@@ -1,73 +1,73 @@
-# 설계 문서
+# Design notes
 
-이 문서의 수치는 3D 모델과 계산에서 나온 값입니다. 실물로 검증한 값은 없습니다.
+The figures in this document come from the 3D model and from calculation. None of them has been verified on real hardware.
 
-## 좌표
+## Coordinates
 
-- 앞: −Y, 위: +Z, 선회축: X0 Y0, 지면: Z0, 덱 윗면: Z62 mm
-- +X는 운전자 기준 왼쪽입니다.
+- Front: −Y, up: +Z, slew axis: X0 Y0, ground: Z0, top of deck: Z62 mm
+- +X is the operator's left.
 
-## 모듈 간 인터페이스
+## Interfaces between modules
 
-| 번호 | 연결 | 기계 결합 | 전기 연결 |
+| No. | Connection | Mechanical joint | Electrical connection |
 |---|---|---|---|
-| I1 | M1 ↔ M3 하부 | M3 나사 6개, 지름 80 mm 원주. 중앙 구멍 Ø25. 하부 링에 나사산, 덱 아래에서 위로 조임 | 없음 |
-| I2 | M3 상부 ↔ M4 | M3 나사 6개, 지름 60 mm 원주. 모터 구멍 14 × 15 mm(선회 중심에서 54 mm). 선회 링은 차체 아래에서 15° 회전 | 슬립링 6선 |
-| I3 | M1 ↔ M2 | 블레이드 피벗 핀 Ø3 × 2, 간격 100 mm. 액추에이터 고정 핀은 중심선, 선회 중심 앞 22 mm, 지면 위 36 mm | 없음 |
-| I4 | M4 ↔ M5 | 수직 핀 Ø5, 지지 간격 40 mm. 스윙 핀은 선회 중심 앞 100 mm | 없음 |
-| I5 | M5 ↔ M6 | 붐 하단 수평 핀 Ø4, 지지 폭 20 mm | 없음 |
-| I6 | M7 ↔ M2, M5, M6 | 양 끝 핀 Ø3, 끼움 폭 6 mm. 모터부 14 × 16 mm 상자, 배럴 Ø16, 앞 링 Ø19 | 모터당 2선 |
-| I7 | M4 ↔ 작업장치 | 앞벽 바깥쪽 끝의 폭 8 mm 열린 홈, 케이블 타이 자리 | 붐·암·버킷 6선 |
+| I1 | M1 ↔ M3 lower | 6 M3 screws on an 80 mm diameter circle. Centre hole Ø25. Threads in the lower ring, tightened upward from under the deck | None |
+| I2 | M3 upper ↔ M4 | 6 M3 screws on a 60 mm diameter circle. Motor opening 14 × 15 mm (54 mm from the slew centre). The slew ring is rotated 15° under the body | 6-wire slip ring |
+| I3 | M1 ↔ M2 | 2 blade pivot pins Ø3, 100 mm apart. Actuator anchor pin on the centreline, 22 mm in front of the slew centre, 36 mm above ground | None |
+| I4 | M4 ↔ M5 | Vertical pin Ø5, supports 40 mm apart. Swing pin 100 mm in front of the slew centre | None |
+| I5 | M5 ↔ M6 | Horizontal boom foot pin Ø4, support width 20 mm | None |
+| I6 | M7 ↔ M2, M5, M6 | Ø3 pins at both ends, eye width 6 mm. Motor section 14 × 16 mm box, barrel Ø16, front ring Ø19 | 2 wires per motor |
+| I7 | M4 ↔ digging arm | 8 mm wide open slot at the outer end of the front wall, with a cable tie point | 6 wires for boom, arm and bucket |
 
-## 직선 액추에이터 (M7)
+## Linear actuator (M7)
 
-- 스크류 일체형 N20 모터(6 V, 100:1, M4 × 55)가 로드 안의 M4 너트를 밀고 당깁니다.
-- 로드의 리브가 하우징 홈을 따라 움직여 회전을 막고, 홈의 끝이 끝 멈춤 역할을 합니다.
-- 판매처 자료: 무부하 1.75 mm/s, 정격 토크 0.3 kg·cm, 정지 토크 2.4 kg·cm.
-- 계산값: 정격 추력 약 56 N, 정지 추력 약 445 N (M4 × 0.7, 마찰계수 0.2 가정).
-- 질량 31.6 g (모터 16 g 포함).
+- An N20 motor with an integrated lead screw (6 V, 100:1, M4 × 55) pushes and pulls an M4 nut inside the rod.
+- Ribs on the rod run in grooves in the housing to stop rotation, and the ends of the grooves act as end stops.
+- Vendor data: 1.75 mm/s no-load, rated torque 0.3 kg·cm, stall torque 2.4 kg·cm.
+- Calculated: rated thrust about 56 N, stall thrust about 445 N (M4 × 0.7, friction coefficient assumed 0.2).
+- Mass 31.6 g (including the 16 g motor).
 
-## 가동 범위 (계산값)
+## Range of motion (calculated)
 
-| 관절 | 범위 |
+| Joint | Range |
 |---|---|
-| 붐 | 수평 기준 −19.3° ~ +45.4° |
-| 암 | 62.8° (스트로크 30 mm로 제한) |
-| 버킷 | 145.5° |
-| 붐 스윙 | 오른쪽 49.7° ~ 왼쪽 47.9° |
-| 블레이드 | +29.6° ~ −8.6° |
-| 선회 | 무한 회전 |
+| Boom | −19.3° to +45.4° from horizontal |
+| Arm | 62.8° (stroke limited to 30 mm) |
+| Bucket | 145.5° |
+| Boom swing | 49.7° right to 47.9° left |
+| Blade | +29.6° to −8.6° |
+| Slew | Unlimited rotation |
 
-- 암 스트로크를 40 mm에서 30 mm로 줄인 이유: 40 mm에서는 접은 버킷이 블레이드와 트랙에 겹쳤습니다.
-- 붐 스윙은 36.7 mm에서 기구가 잠기므로 30 mm 끝 멈춤이 필요합니다.
+- Why the arm stroke was cut from 40 mm to 30 mm: at 40 mm the folded bucket overlapped the blade and tracks.
+- The boom swing linkage locks at 36.7 mm, so the 30 mm end stop is required.
 
-## 추력과 균형 (계산값)
+## Thrust and balance (calculated)
 
-| 항목 | 값 |
+| Item | Value |
 |---|---|
-| 붐 필요 추력 (100 g, 최악 자세) | 29.2 N (정격 56 N) |
-| 암 필요 추력 | 14.0 N |
-| 버킷 필요 추력 | 11.0 N |
-| 선회 피니언 토크 | 정지 토크의 약 24 % |
-| 주행 모터 토크 (총중량 1.5 kg 가정) | 정지 토크의 약 26 % |
-| 전복 여유, 앞으로 뻗고 100 g | 1.44 (넘어가는 하중 약 209 g) |
-| 전복 여유, 옆으로 뻗고 100 g | 1.42 (넘어가는 하중 약 202 g) |
+| Boom thrust needed (100 g, worst pose) | 29.2 N (rated 56 N) |
+| Arm thrust needed | 14.0 N |
+| Bucket thrust needed | 11.0 N |
+| Slew pinion torque | About 24 % of stall torque |
+| Travel motor torque (1.5 kg total mass assumed) | About 26 % of stall torque |
+| Tipping margin, extended forward with 100 g | 1.44 (tips at about 209 g) |
+| Tipping margin, extended sideways with 100 g | 1.42 (tips at about 202 g) |
 
-암 스트로크와 드라이버 자리를 고친 뒤에는 전복 여유를 다시 계산하지 않았습니다.
+The tipping margin was not recalculated after the changes to the arm stroke and the driver slots.
 
-## 조립 가능성 검사
+## Assembly access check
 
-가정한 공구: 지름 3 mm에 길이 60 mm인 드라이버 축, 5.5 mm 스패너, 손가락 16 mm, 핀셋 4 mm.
+Assumed tools: a screwdriver shaft 3 mm in diameter and 60 mm long, a 5.5 mm wrench, a 16 mm finger, 4 mm tweezers.
 
-- 나사 52개: 모두 추정 통과. 9, 22, 35단계의 일부 나사는 굵은 손잡이가 프레임에 닿아 축이 길고 가는 드라이버가 필요합니다.
-- 핀 18개: 17개 추정 통과, 1개 의심(14단계 블레이드 액추에이터 고정 핀, 양쪽 32.7 mm).
-- 드라이버 보드: 처음 배치에서는 보드 사이가 1.9 mm였고, 보드를 90° 돌려 5.0 mm로 고쳤습니다.
-- 판단하지 못한 것: 눌러 끼움의 빡빡함, 쇠구슬 56개, 트랙 링크 80개, 전선 정리, 공구를 돌리는 공간.
+- 52 screws: all estimated pass. For some screws in steps 9, 22 and 35 a thick handle touches the frame, so a long, thin screwdriver is needed.
+- 18 pins: 17 estimated pass, 1 doubtful (the blade actuator anchor pin in step 14, 32.7 mm clear on both sides).
+- Driver boards: the first layout left 1.9 mm between boards. Turning the boards by 90° raised this to 5.0 mm.
+- Could not be judged: tightness of press fits, the 56 steel balls, the 80 track links, wire routing, and room to turn tools.
 
-## 확인하지 않은 것
+## Not verified
 
-- 응력 해석과 강도
-- 실제 출력에서의 끼움과 서포트 제거
-- 구매 부품의 실제 치수 (모터 길이, 슬립링, 보드, 배터리 홀더)
-- 전 구간 연속 간섭 검사
-- 상부 프레임의 "얇은 벽 또는 틈" 알림 위치
+- Stress analysis and strength
+- Fits and support removal on real prints
+- Real dimensions of purchased parts (motor length, slip ring, boards, battery holder)
+- Continuous full-range interference check
+- Location of the "thin wall or gap" notice on the upper frame

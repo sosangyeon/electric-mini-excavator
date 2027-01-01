@@ -1,11 +1,11 @@
 partdown 3
-part "우측 덮개 (작동유 탱크)" {
+part "Right cover (hydraulic tank)" {
   material "PETG"
   color "#e0a526"
   made by print(walls: 3, infill: 15)
   or made by print(walls: 3, infill: 15), material "PLA"
 
-  param wall = 1.6 mm in 1.2..2.4 mm "벽 두께"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall thickness"
 
   // Drawn in the frame's axes. A lift-off cover over the slewing motor and the swing actuator, with a hydraulic-tank shape on the right.
   sketch low_plan on xy(25.6 mm) { outline = rect(92 mm, 102 mm, center: [42 mm, -5 mm], corner: 5 mm) + rect(54 mm, 122 mm, center: [61 mm, -15 mm], corner: 5 mm) }

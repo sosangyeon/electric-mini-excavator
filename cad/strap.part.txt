@@ -1,5 +1,5 @@
 partdown 3
-part "배터리 고정 띠" {
+part "Battery strap" {
   material "PETG"
   color "#3d444d"
   made by print(walls: 4, infill: 40)

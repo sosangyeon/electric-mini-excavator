@@ -1,5 +1,5 @@
 partdown 3
-assembly "미니 굴착기 전체 조립" {
+assembly "Mini excavator full assembly" {
   // ---- M1 travel module: track frame, wheels, motors and both tracks
   use chassis = part("chassis.part")
 

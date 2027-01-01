@@ -1,15 +1,15 @@
 partdown 3
-part "암" {
+part "Arm" {
   material "PETG"
   color "#e0a526"
   made by print
   or made by print, material "PLA"
   or made by print, material "ABS"
 
-  param thick = 13.2 mm in 12.8..13.4 mm "암 두께"
-  param pivot_d = 4.3 mm in 4.1..4.6 mm "붐 핀, 버킷 핀 구멍 (헐거움)"
-  param link_pin_d = 3.3 mm in 3.1..3.6 mm "가이드 링크 핀 구멍 (헐거움)"
-  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+  param thick = 13.2 mm in 12.8..13.4 mm "Arm thickness"
+  param pivot_d = 4.3 mm in 4.1..4.6 mm "Boom pin and bucket pin holes (loose fit)"
+  param link_pin_d = 3.3 mm in 3.1..3.6 mm "Guide link pin hole (loose fit)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "Actuator pin hole (press fit)"
 
   // Drawn with the boom pin at the origin and the bucket pin 145 mm in front, toward -Y. +Z is the outer side
   // why: 145 mm and not 130, so that the bucket actuator fits with its full 40 mm stroke

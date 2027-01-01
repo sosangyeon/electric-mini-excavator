@@ -1,14 +1,14 @@
 partdown 3
-part "블레이드" {
+part "Blade" {
   material "PETG"
   color "#e0a526"
   made by print(walls: 4, infill: 40)
   or made by print(walls: 4, infill: 40), material "PLA"
   or made by print(walls: 4, infill: 40), material "ABS"
 
-  param width = 190 mm in 150..200 mm "블레이드 폭"
-  param pivot_pin_d = 3 mm in 2.9..3.2 mm "피벗 핀 구멍 (박음)"
-  param lug_pin_d = 3 mm in 2.9..3.2 mm "액추에이터 핀 구멍 (박음)"
+  param width = 190 mm in 150..200 mm "Blade width"
+  param pivot_pin_d = 3 mm in 2.9..3.2 mm "Pivot pin hole (press fit)"
+  param lug_pin_d = 3 mm in 2.9..3.2 mm "Actuator pin hole (press fit)"
 
   // Drawn in the track frame's axes with the blade resting on the ground (z 0). Front is -Y.
   // The pivot pins are at y -110, z 16 (M1's lugs, I3).

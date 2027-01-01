@@ -106,7 +106,7 @@ The machine was designed as 7 functional modules and assembled at the end.
 | M6 Digging arm | Boom, arm (145 mm), bucket, 4 link plates |
 | M7 Linear actuator | Shared by 5 joints. 100 mm closed, up to 140 mm extended |
 
-Details are in [docs/DESIGN.md](docs/DESIGN.md) (in Korean).
+Details are in [docs/DESIGN.md](docs/DESIGN.md).
 
 ## Repository layout
 

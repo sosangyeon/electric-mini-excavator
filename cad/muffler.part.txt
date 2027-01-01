@@ -1,5 +1,5 @@
 partdown 3
-part "머플러 (더미)" {
+part "Muffler (dummy)" {
   material "PETG"
   color "#2b2f36"
   made by print(walls: 3, infill: 15)

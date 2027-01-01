@@ -1,15 +1,15 @@
-// 미니 굴착기 조종 펌웨어 (ESP32-DevKitC V4, Arduino-ESP32 코어 3.x)
-// ESP32가 Wi-Fi AP를 열고, 스마트폰 브라우저에서 http://192.168.4.1 로 조종한다.
-// 핀 배정은 electronics/excavator.kicad_sch 와 같다.
+// Mini excavator control firmware (ESP32-DevKitC V4, Arduino-ESP32 core 3.x)
+// The ESP32 opens a Wi-Fi AP; drive it from a smartphone browser at http://192.168.4.1
+// Pin assignment matches electronics/excavator.kicad_sch.
 
 #include <WiFi.h>
 #include <WebServer.h>
 
-// ---- 사용자가 바꿔야 하는 값 ----
+// ---- Values the user must change ----
 const char *AP_SSID = "MiniExcavator";
-const char *AP_PASS = "change-me-1234";   // 8자 이상. 올리기 전에 바꿀 것.
+const char *AP_PASS = "change-me-1234";   // 8 or more characters. Change before uploading.
 
-// ---- 전압 제한: 모터 정격 6 V, 2셀 완충 전압 8.4 V(가정) ----
+// ---- Voltage limit: motors rated 6 V, 2-cell full charge 8.4 V (assumed) ----
 const float MOTOR_VOLTS = 6.0f;
 const float BATTERY_MAX_VOLTS = 8.4f;
 
@@ -18,14 +18,14 @@ const uint8_t PWM_BITS = 8;
 const uint32_t PWM_FULL = (1u << PWM_BITS) - 1;
 const uint32_t DUTY_LIMIT = (uint32_t)(PWM_FULL * MOTOR_VOLTS / BATTERY_MAX_VOLTS);
 
-// 이 시간 동안 명령이 오지 않으면 모든 모터를 끈다.
+// All motors are switched off if no command arrives within this time.
 const uint32_t COMMAND_TIMEOUT_MS = 400;
 
 struct Motor {
   const char *name;
   uint8_t in1;
   uint8_t in2;
-  bool invert;   // 조립 후 방향이 반대면 true 로 바꾼다.
+  bool invert;   // Set to true if the motor runs backwards after assembly.
 };
 
 const uint8_t MOTOR_COUNT = 8;
@@ -44,13 +44,13 @@ WebServer server(80);
 uint32_t lastCommandMs = 0;
 bool stopped = true;
 
-// command: -100(역방향 최대) ~ 0(끔) ~ +100(정방향 최대)
+// command: -100 (full reverse) .. 0 (off) .. +100 (full forward)
 void drive(uint8_t i, int command) {
   if (command > 100) command = 100;
   if (command < -100) command = -100;
   if (motors[i].invert) command = -command;
   uint32_t duty = DUTY_LIMIT * (uint32_t)(command < 0 ? -command : command) / 100;
-  // 한쪽 입력만 PWM, 다른 쪽은 LOW. 둘 다 LOW 이면 모터는 꺼진다.
+  // PWM on one input only, the other LOW. With both LOW the motor is off.
   ledcWrite(motors[i].in1, command > 0 ? duty : 0);
   ledcWrite(motors[i].in2, command < 0 ? duty : 0);
 }
@@ -60,20 +60,20 @@ void stopAll() {
   stopped = true;
 }
 
-const char PAGE[] PROGMEM = R"HTML(<!doctype html><html lang="ko"><head><meta charset="utf-8">
+const char PAGE[] PROGMEM = R"HTML(<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>미니 굴착기</title><style>
+<title>Mini Excavator</title><style>
 body{font-family:sans-serif;margin:12px;background:#f4f1ea;color:#222;user-select:none;-webkit-user-select:none}
 .row{display:flex;align-items:center;gap:8px;margin:6px 0}.row span{flex:1}
 button{font-size:18px;padding:14px 0;width:84px;border:1px solid #555;border-radius:8px;background:#fff;touch-action:none}
 button.on{background:#f2b705}#stop{width:100%;background:#c0392b;color:#fff;margin-top:10px}
 #state{margin-top:8px;font-size:14px}
 </style></head><body>
-<div class="row"><span>속도</span><input id="speed" type="range" min="10" max="100" value="60" style="flex:3"></div>
-<div id="rows"></div><button id="stop">정지</button><div id="state">연결 확인 중</div>
+<div class="row"><span>Speed</span><input id="speed" type="range" min="10" max="100" value="60" style="flex:3"></div>
+<div id="rows"></div><button id="stop">STOP</button><div id="state">Checking connection</div>
 <script>
-const names=[["좌측 주행","앞","뒤"],["우측 주행","앞","뒤"],["블레이드","내림","올림"],["선회","왼쪽","오른쪽"],
-["붐 스윙","밀기","당기기"],["붐","밀기","당기기"],["암","밀기","당기기"],["버킷","밀기","당기기"]];
+const names=[["Left track","Fwd","Back"],["Right track","Fwd","Back"],["Blade","Down","Up"],["Slew","Left","Right"],
+["Boom swing","Push","Pull"],["Boom","Push","Pull"],["Arm","Push","Pull"],["Bucket","Push","Pull"]];
 const dir=names.map(()=>0),rows=document.getElementById("rows"),state=document.getElementById("state");
 names.forEach((n,i)=>{const r=document.createElement("div");r.className="row";
  const s=document.createElement("span");s.textContent=n[0];r.appendChild(s);
@@ -86,13 +86,13 @@ const allOff=()=>{dir.fill(0);document.querySelectorAll("button.on").forEach(b=>
 document.getElementById("stop").addEventListener("pointerdown",allOff);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)allOff()});
 setInterval(()=>{const sp=+document.getElementById("speed").value;
- fetch("/c?v="+dir.map(d=>d*sp).join(",")).then(r=>r.text()).then(t=>{state.textContent="연결됨 "+t})
- .catch(()=>{state.textContent="연결 끊김"})},100);
+ fetch("/c?v="+dir.map(d=>d*sp).join(",")).then(r=>r.text()).then(t=>{state.textContent="Connected "+t})
+ .catch(()=>{state.textContent="Disconnected"})},100);
 </script></body></html>)HTML";
 
 void handleRoot() { server.send_P(200, "text/html", PAGE); }
 
-// /c?v=a,b,c,d,e,f,g,h  (각 값은 -100~100, 순서는 motors[] 와 같다)
+// /c?v=a,b,c,d,e,f,g,h  (each value -100..100, same order as motors[])
 void handleCommand() {
   String v = server.arg("v");
   int values[MOTOR_COUNT];
@@ -111,7 +111,7 @@ void handleCommand() {
 }
 
 void setup() {
-  // 가장 먼저 모든 드라이버 입력을 LOW 로 둔다.
+  // First of all, set every driver input LOW.
   for (uint8_t i = 0; i < MOTOR_COUNT; i++) {
     pinMode(motors[i].in1, OUTPUT); digitalWrite(motors[i].in1, LOW);
     pinMode(motors[i].in2, OUTPUT); digitalWrite(motors[i].in2, LOW);
